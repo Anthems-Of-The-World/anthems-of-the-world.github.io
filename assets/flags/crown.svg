@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><title>Royal crown</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs>
+  <rect width="600" height="400" fill="#2a0f3a"/>
+  <g fill="url(#g)" stroke="#7a5a10" stroke-width="3">
+    <path d="M170 290l-20-150 85 70 65-120 65 120 85-70-20 150z"/>
+    <rect x="165" y="290" width="270" height="34" rx="6"/>
+  </g>
+  <g fill="#c8102e"><circle cx="300" cy="250" r="16"/><circle cx="220" cy="262" r="11"/><circle cx="380" cy="262" r="11"/></g>
+  <g fill="#ffe9a0"><circle cx="150" cy="134" r="12"/><circle cx="300" cy="84" r="14"/><circle cx="450" cy="134" r="12"/></g>
+</svg>

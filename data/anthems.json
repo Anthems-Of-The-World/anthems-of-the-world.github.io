@@ -1,0 +1,737 @@
+{
+  "anthems": [
+    {
+      "slug": "greece",
+      "episode": "001",
+      "country": "Greece",
+      "nativeName": "Ελλάδα",
+      "category": "modern",
+      "titleEn": "Hymn to Liberty",
+      "titleOriginal": "Ύμνος εις την Ελευθερίαν",
+      "dates": "Official modern version",
+      "languages": "Greek",
+      "composer": "Nikolaos Mantzaros",
+      "lyricist": "Dionysios Solomos",
+      "flag": "cdn:gr",
+      "map": [
+        "300"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#0d5eaf",
+        "#06305c"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "soviet-union-1944",
+      "episode": "002",
+      "country": "Soviet Union",
+      "nativeName": "СССР",
+      "category": "historical",
+      "titleEn": "State Anthem of the USSR",
+      "titleOriginal": "Государственный гимн СССР",
+      "dates": "1944–1956",
+      "languages": "Russian",
+      "composer": "Alexander Alexandrov",
+      "lyricist": "S. Mikhalkov; G. El-Registan",
+      "flag": "local:ussr",
+      "map": [
+        "643",
+        "804",
+        "112",
+        "498",
+        "233",
+        "428",
+        "440",
+        "268",
+        "051",
+        "031",
+        "398",
+        "860",
+        "795",
+        "417",
+        "762"
+      ],
+      "continents": [
+        "Europe",
+        "Asia"
+      ],
+      "colors": [
+        "#b3121a",
+        "#4a0608"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "new-zealand",
+      "episode": "003",
+      "country": "New Zealand",
+      "nativeName": "Aotearoa",
+      "category": "modern",
+      "titleEn": "God Defend New Zealand",
+      "titleOriginal": "God Defend New Zealand / Aotearoa",
+      "dates": "Official since 1977",
+      "languages": "Māori / English",
+      "composer": "John Joseph Woods",
+      "lyricist": "Thomas Bracken; Māori by T. H. Smith",
+      "flag": "cdn:nz",
+      "map": [
+        "554"
+      ],
+      "continents": [
+        "Oceania"
+      ],
+      "colors": [
+        "#1a3a7a",
+        "#0a1838"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "mongolia",
+      "episode": "004",
+      "country": "Mongolia",
+      "nativeName": "Монгол Улс",
+      "category": "modern",
+      "titleEn": "National Anthem of Mongolia",
+      "titleOriginal": "Монгол Улсын Төрийн дуулал",
+      "dates": "2006–present",
+      "languages": "Mongolian",
+      "composer": "B. Damdinsüren; L. Mördorj",
+      "lyricist": "Tsendiin Damdinsüren",
+      "flag": "cdn:mn",
+      "map": [
+        "496"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#c4272f",
+        "#0f3a7d"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "thailand",
+      "episode": "005",
+      "country": "Thailand",
+      "nativeName": "ประเทศไทย",
+      "category": "modern",
+      "titleEn": "Thai National Anthem",
+      "titleOriginal": "เพลงชาติไทย",
+      "dates": "1939–present",
+      "languages": "Thai",
+      "composer": "Phra Chenduriyang",
+      "lyricist": "Luang Saranupraphan",
+      "flag": "cdn:th",
+      "map": [
+        "764"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#2d2a4a",
+        "#a51931"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "united-states",
+      "episode": "006",
+      "country": "United States of America",
+      "nativeName": "United States of America",
+      "category": "modern",
+      "titleEn": "The Star-Spangled Banner",
+      "titleOriginal": "The Star-Spangled Banner",
+      "dates": "1931–present",
+      "languages": "English",
+      "composer": "John Stafford Smith",
+      "lyricist": "Francis Scott Key",
+      "flag": "cdn:us",
+      "map": [
+        "840"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "colors": [
+        "#3c3b6e",
+        "#14132e"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "japan",
+      "episode": "007",
+      "country": "Japan",
+      "nativeName": "日本",
+      "category": "modern",
+      "titleEn": "Kimigayo",
+      "titleOriginal": "君が代",
+      "dates": "1880 melody; legally adopted 1999",
+      "languages": "Japanese",
+      "composer": "Imperial Court musicians; arrangement Franz Eckert",
+      "lyricist": "Anonymous classical waka",
+      "flag": "cdn:jp",
+      "map": [
+        "392"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#26324a",
+        "#bc002d"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "czechoslovakia",
+      "episode": "008",
+      "country": "Czechoslovakia",
+      "nativeName": "Československo",
+      "category": "historical",
+      "titleEn": "Kde domov můj + Nad Tatrou sa blýska",
+      "titleOriginal": "Kde domov můj / Nad Tatrou sa blýska",
+      "dates": "1918–1992 (with historical interruptions)",
+      "languages": "Czech; Slovak",
+      "composer": "František Škroup (Czech); Slovak traditional melody",
+      "lyricist": "Josef Kajetán Tyl (Czech); Janko Matúška (Slovak)",
+      "flag": "cdn:cz",
+      "map": [
+        "203",
+        "703"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#11457e",
+        "#0a2440"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "austria-hungary",
+      "episode": "009",
+      "country": "Austria-Hungary",
+      "nativeName": "Österreich-Ungarn",
+      "category": "historical",
+      "titleEn": "Gott erhalte, Gott beschütze",
+      "titleOriginal": "Gott erhalte, Gott beschütze",
+      "dates": "1867–1918 (Seidl text 1854–1918)",
+      "languages": "German",
+      "composer": "Joseph Haydn",
+      "lyricist": "Johann Gabriel Seidl",
+      "flag": "local:austria-hungary",
+      "map": [
+        "040",
+        "348",
+        "203",
+        "703",
+        "705",
+        "191",
+        "070"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#5b4a1e",
+        "#1e1a10"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "israel",
+      "episode": "010",
+      "country": "Israel",
+      "nativeName": "ישראל",
+      "category": "modern",
+      "titleEn": "Hatikvah (The Hope)",
+      "titleOriginal": "התקווה",
+      "dates": "Used since 1948; legally adopted 2004",
+      "languages": "Hebrew",
+      "composer": "Samuel Cohen (melody adaptation)",
+      "lyricist": "Naftali Herz Imber",
+      "flag": "cdn:il",
+      "map": [
+        "376"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#0038b8",
+        "#0a1f52"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "brazil",
+      "episode": "011",
+      "country": "Brazil",
+      "nativeName": "Brasil",
+      "category": "modern",
+      "titleEn": "Brazilian National Anthem",
+      "titleOriginal": "Hino Nacional Brasileiro",
+      "dates": "Current official lyrics 1922; law 1971",
+      "languages": "Portuguese",
+      "composer": "Francisco Manuel da Silva",
+      "lyricist": "Joaquim Osório Duque-Estrada",
+      "flag": "cdn:br",
+      "map": [
+        "076"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "colors": [
+        "#009c3b",
+        "#002776"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "india",
+      "episode": "012",
+      "country": "India",
+      "nativeName": "भारत",
+      "category": "modern",
+      "titleEn": "Jana Gana Mana",
+      "titleOriginal": "जन गण मन",
+      "dates": "Official since 24 Jan 1950",
+      "languages": "Hindi version of originally Bengali composition",
+      "composer": "Rabindranath Tagore",
+      "lyricist": "Rabindranath Tagore",
+      "flag": "cdn:in",
+      "map": [
+        "356"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#c96a10",
+        "#0b5a2c"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "nigeria",
+      "episode": "013",
+      "country": "Nigeria",
+      "nativeName": "Nigeria",
+      "category": "modern",
+      "titleEn": "Nigeria, We Hail Thee",
+      "titleOriginal": "Nigeria, We Hail Thee",
+      "dates": "1960–1978; re-adopted 29 May 2024",
+      "languages": "English",
+      "composer": "Frances Benda",
+      "lyricist": "Lillian Jean Williams",
+      "flag": "cdn:ng",
+      "map": [
+        "566"
+      ],
+      "continents": [
+        "Africa"
+      ],
+      "colors": [
+        "#008751",
+        "#03301c"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "haiti",
+      "episode": "014",
+      "country": "Haiti",
+      "nativeName": "Haïti / Ayiti",
+      "category": "modern",
+      "titleEn": "La Dessalinienne",
+      "titleOriginal": "La Dessalinienne",
+      "dates": "1904–present",
+      "languages": "French",
+      "composer": "Nicolas Geffrard",
+      "lyricist": "Justin Lhérisson",
+      "flag": "cdn:ht",
+      "map": [
+        "332"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "colors": [
+        "#00209f",
+        "#7a0a1e"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "peru",
+      "episode": "015",
+      "country": "Peru",
+      "nativeName": "Perú",
+      "category": "modern",
+      "titleEn": "Himno Nacional del Perú (Somos libres)",
+      "titleOriginal": "Himno Nacional del Perú",
+      "dates": "1821–present",
+      "languages": "Spanish",
+      "composer": "José Bernardo Alzedo",
+      "lyricist": "José de la Torre Ugarte",
+      "flag": "cdn:pe",
+      "map": [
+        "604"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "colors": [
+        "#b3121f",
+        "#3d0a0f"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "iran",
+      "episode": "016",
+      "country": "Iran",
+      "nativeName": "ایران",
+      "category": "modern",
+      "titleEn": "National Anthem of the Islamic Republic of Iran",
+      "titleOriginal": "سرود ملی جمهوری اسلامی ایران",
+      "dates": "1990–present",
+      "languages": "Persian",
+      "composer": "Hassan Riyahi",
+      "lyricist": "Sayed Bagheri",
+      "flag": "cdn:ir",
+      "map": [
+        "364"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#239f40",
+        "#8a1a1a"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "yugoslavia",
+      "episode": "017",
+      "country": "Yugoslavia",
+      "nativeName": "Jugoslavija / Југославија",
+      "category": "historical",
+      "titleEn": "Hey, Slavs!",
+      "titleOriginal": "Hej, Slaveni!",
+      "dates": "1943–1992 (socialist Yugoslavia and predecessors; formal recognition 1977)",
+      "languages": "Serbo-Croatian",
+      "composer": "Traditional melody adapted from Polish anthem",
+      "lyricist": "Samuel Tomášik (original 1834 text; adaptation)",
+      "flag": "local:yugoslavia",
+      "map": [
+        "705",
+        "191",
+        "070",
+        "688",
+        "499",
+        "807",
+        "XKX"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#1c3f94",
+        "#0c1d45"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "china",
+      "episode": "018",
+      "country": "China",
+      "nativeName": "中国",
+      "category": "modern",
+      "titleEn": "March of the Volunteers",
+      "titleOriginal": "义勇军进行曲",
+      "dates": "1935 composition; adopted 1949",
+      "languages": "Mandarin Chinese",
+      "composer": "Nie Er",
+      "lyricist": "Tian Han",
+      "flag": "cdn:cn",
+      "map": [
+        "156"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#de2910",
+        "#5c0f06"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "kazakhstan",
+      "episode": "019",
+      "country": "Kazakhstan",
+      "nativeName": "Қазақстан",
+      "category": "modern",
+      "titleEn": "My Kazakhstan",
+      "titleOriginal": "Менің Қазақстаным",
+      "dates": "1956 composition; national anthem 2006–present",
+      "languages": "Kazakh",
+      "composer": "Shamshi Kaldayakov",
+      "lyricist": "Zhumeken Nazhimedenov; Nursultan Nazarbayev (revised lyrics)",
+      "flag": "cdn:kz",
+      "map": [
+        "398"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#00a3c4",
+        "#0b3a4a"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "bangladesh",
+      "episode": "020",
+      "country": "Bangladesh",
+      "nativeName": "বাংলাদেশ",
+      "category": "modern",
+      "titleEn": "My Golden Bengal",
+      "titleOriginal": "আমার সোনার বাংলা",
+      "dates": "1905 composition; adopted 1972",
+      "languages": "Bengali",
+      "composer": "Rabindranath Tagore",
+      "lyricist": "Rabindranath Tagore",
+      "flag": "cdn:bd",
+      "map": [
+        "050"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "colors": [
+        "#006a4e",
+        "#5a0d16"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "zadok-the-priest",
+      "episode": "021",
+      "country": "United Kingdom — Royal Coronation Music",
+      "nativeName": "Zadok the Priest",
+      "category": "royal",
+      "titleEn": "Zadok the Priest",
+      "titleOriginal": "Zadok the Priest (HWV 258)",
+      "dates": "1727; coronation of King George II; inspiration for Tony Britten's 1992 UEFA Champions League anthem",
+      "languages": "English (choral performance; no scrolling lyrics)",
+      "composer": "George Frideric Handel",
+      "lyricist": "Biblical text, 1 Kings 1:39–40 (adapted)",
+      "flag": "local:crown",
+      "map": [
+        "826"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#5a1a6e",
+        "#1c0b26"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "sweden",
+      "episode": "022",
+      "country": "Sweden",
+      "nativeName": "Sverige",
+      "category": "modern",
+      "titleEn": "Thou Ancient, Thou Free",
+      "titleOriginal": "Du gamla, du fria",
+      "dates": "1844; de facto national anthem",
+      "languages": "Swedish",
+      "composer": "Traditional melody (Västmanland)",
+      "lyricist": "Richard Dybeck",
+      "flag": "cdn:se",
+      "map": [
+        "752"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#006aa7",
+        "#04304c"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "german-empire",
+      "episode": "023",
+      "country": "German Empire",
+      "nativeName": "Deutsches Kaiserreich",
+      "category": "historical",
+      "titleEn": "Hail to Thee in the Victor's Crown",
+      "titleOriginal": "Heil dir im Siegerkranz",
+      "dates": "1871–1918; historical recording October 1901",
+      "languages": "German",
+      "composer": "Traditional British anthem melody; composer unknown",
+      "lyricist": "Heinrich Harries; adaptation Balthasar Gerhard Schumacher",
+      "flag": "local:german-empire",
+      "map": [
+        "276"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#3a3a3a",
+        "#5c0a0a"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "australia",
+      "episode": "024",
+      "country": "Australia",
+      "nativeName": "Australia",
+      "category": "modern",
+      "titleEn": "Advance Australia Fair",
+      "titleOriginal": "Advance Australia Fair",
+      "dates": "1878; adopted 1984; lyrics revised 2021",
+      "languages": "English",
+      "composer": "Peter Dodds McCormick",
+      "lyricist": "Peter Dodds McCormick",
+      "flag": "cdn:au",
+      "map": [
+        "036"
+      ],
+      "continents": [
+        "Oceania"
+      ],
+      "colors": [
+        "#012169",
+        "#0a1238"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "ukraine",
+      "episode": "025",
+      "country": "Ukraine",
+      "nativeName": "Україна",
+      "category": "modern",
+      "titleEn": "Ukraine's Glory and Freedom Have Not Yet Perished",
+      "titleOriginal": "Державний Гімн України",
+      "dates": "1862 lyrics; 1863 music; 1992 adoption; 2003 official lyrics",
+      "languages": "Ukrainian",
+      "composer": "Mykhailo Verbytsky",
+      "lyricist": "Pavlo Chubynsky",
+      "flag": "cdn:ua",
+      "map": [
+        "804"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#0057b7",
+        "#6b5600"
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    },
+    {
+      "slug": "tunisia",
+      "episode": null,
+      "country": "Tunisia",
+      "nativeName": "تونس",
+      "category": "modern",
+      "titleEn": "Defenders of the Homeland",
+      "titleOriginal": "حماة الحمى (Humat al-Hima)",
+      "dates": "",
+      "languages": "Arabic",
+      "composer": "",
+      "lyricist": "",
+      "flag": "cdn:tn",
+      "map": [
+        "788"
+      ],
+      "continents": [
+        "Africa"
+      ],
+      "colors": [
+        "#c8102e",
+        "#4a0610"
+      ],
+      "verify": [
+        "Not in the Master Register yet: episode number, English title, composer, lyricist and dates must be checked before they are filled in."
+      ],
+      "reel": "",
+      "history": "",
+      "lyrics": []
+    }
+  ]
+}

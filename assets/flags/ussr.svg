@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><title>Flag of the Soviet Union (simplified)</title>
+  <rect width="600" height="300" fill="#cc0000"/>
+  <g fill="#ffd700">
+    <polygon points="75,22 80.3,38.3 97.4,38.3 83.5,48.4 88.8,64.7 75,54.6 61.2,64.7 66.5,48.4 52.6,38.3 69.7,38.3" fill="none" stroke="#ffd700" stroke-width="3"/>
+    <path d="M100 85a42 42 0 1 1-52 58l8-8a32 32 0 1 0 40-46z"/>
+    <path d="M52 84l10-10 46 46-10 10z"/>
+    <rect x="42" y="72" width="26" height="12" transform="rotate(45 55 78)"/>
+  </g>
+</svg>

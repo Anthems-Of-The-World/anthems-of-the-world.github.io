@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthems of the World</title>
+  <meta name="description" content="Every nation has a voice. Every anthem tells a story. National, royal and imperial anthems of modern and historical nations.">
+  <meta property="og:title" content="Anthems of the World">
+  <meta property="og:description" content="Every nation has a voice. Every anthem tells a story.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <img src="assets/favicon.svg" alt="" width="34" height="34">
+      <span>Anthems <small>of the</small> World</span>
+    </a>
+    <nav>
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/anthems" data-nav="anthems">Anthems</a>
+      <a href="#/map" data-nav="map">World map</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <p class="motto">Every nation has a voice. Every anthem tells a story.</p>
+    <p class="social" id="footer-social"></p>
+    <p class="small">Anthems of the World · Flags of modern states via <a href="https://flagcdn.com" rel="noopener">flagcdn.com</a> · Map data © Natural Earth</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
