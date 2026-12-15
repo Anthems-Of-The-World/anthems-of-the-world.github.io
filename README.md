@@ -1,7 +1,8 @@
 # Anthems of the World — website
 
 Static site (HTML/CSS/JS, no build step) for the Facebook page **Anthems of the World**,
-made for GitHub Pages. Language of the site: English.
+published on GitHub Pages: https://anthems-of-the-world.github.io/ (repo `Anthems-Of-The-World/anthems-of-the-world.github.io`).
+Language of the site: English. To update: edit, commit, push — the site refreshes in 1–2 minutes.
 
 ## Structure
 - `index.html`, `css/style.css`, `js/app.js` — the site (hash routes: `#/`, `#/anthems`, `#/anthem/<slug>`, `#/map`).
