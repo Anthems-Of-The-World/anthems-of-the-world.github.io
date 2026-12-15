@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><title>Flag of the Soviet Union (simplified)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><title>Flag of the Soviet Union</title>
   <rect width="600" height="300" fill="#cc0000"/>
-  <g fill="#ffd700">
-    <polygon points="75,22 80.3,38.3 97.4,38.3 83.5,48.4 88.8,64.7 75,54.6 61.2,64.7 66.5,48.4 52.6,38.3 69.7,38.3" fill="none" stroke="#ffd700" stroke-width="3"/>
-    <path d="M100 85a42 42 0 1 1-52 58l8-8a32 32 0 1 0 40-46z"/>
-    <path d="M52 84l10-10 46 46-10 10z"/>
-    <rect x="42" y="72" width="26" height="12" transform="rotate(45 55 78)"/>
+  <g fill="#ffd700" transform="translate(22 6) scale(0.78)">
+    <!-- star, gold outline -->
+    <path fill-rule="evenodd" d="M95 12 101.2 31 121.2 31 105 42.8 111.2 61.8 95 50 78.8 61.8 85 42.8 68.8 31 88.8 31Z M95 21.7 91.3 33.1 79.3 33.1 89 40.1 85.3 51.5 95 44.5 104.7 51.5 101 40.1 110.7 33.1 98.7 33.1Z"/>
+    <g transform="translate(0 8)">
+      <!-- sickle blade: from the handle (lower left) round the bottom and right, tip at the upper left -->
+      <path d="M71.7 123.3 A40 40 0 1 0 71.7 66.7 A30 30 0 1 1 84.8 110.2Z"/>
+      <!-- sickle handle -->
+      <path d="M74.8 113.8 81.2 120.2 65.6 135.8 59.2 129.4Z"/>
+      <!-- hammer handle, lower right to upper left -->
+      <path d="M135.2 138.8 128.8 145.2 78.8 95.2 85.2 88.8Z"/>
+      <!-- hammer head, across the top of the handle -->
+      <path d="M84.15 72.95 94.05 82.85 72.85 104.05 62.95 94.15Z"/>
+    </g>
   </g>
 </svg>
