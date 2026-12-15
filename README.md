@@ -22,7 +22,6 @@ The anthem page then embeds it. `lyrics` is a list of stanzas; each stanza is a 
 `python -m http.server 8765` in this folder, then open http://localhost:8765.
 
 ## Open points (to check — nothing here was invented)
-- Tunisia: on Facebook but not in the Master Register; English title, episode number, composer, lyricist, dates to check.
 - History texts and lyrics/translations: empty; to be filled only from verified sources
   (official or own translations, because some modern translations are copyrighted).
 - Historical flags (USSR, Austria-Hungary, German Empire, Yugoslavia) are simplified drawings.

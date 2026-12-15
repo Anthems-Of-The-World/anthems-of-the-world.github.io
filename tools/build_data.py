@@ -48,18 +48,12 @@ META = {
     "023": dict(slug="german-empire", flag="local:german-empire", map=["276"], continents=["Europe"], theme="03",
                 colors=["#3a3a3a", "#5c0a0a"]),
     "024": dict(slug="australia", flag="cdn:au", map=["036"], continents=["Oceania"], colors=["#012169", "#0a1238"]),
+    "026": dict(slug="tunisia", flag="cdn:tn", map=["788"], continents=["Africa"], colors=["#c8102e", "#4a0610"]),
     "025": dict(slug="ukraine", flag="cdn:ua", map=["804"], continents=["Europe"], colors=["#0057b7", "#6b5600"]),
 }
 
 # Anthems on the Facebook page that are not (yet) in the Master Register.
-EXTRA = [
-    dict(slug="tunisia", episode=None, country="Tunisia", nativeName="تونس", category="modern", theme="01",
-         titleEn="Defenders of the Homeland", titleOriginal="حماة الحمى (Humat al-Hima)",
-         dates="", languages="Arabic", composer="", lyricist="",
-         flag="cdn:tn", map=["788"], continents=["Africa"], colors=["#c8102e", "#4a0610"],
-         verify=["Not in the Master Register yet: episode number, English title, composer, lyricist "
-                 "and dates must be checked before they are filled in."]),
-]
+EXTRA = []
 
 HAND_FIELDS = ("reel", "history", "lyrics", "verify", "notes")
 

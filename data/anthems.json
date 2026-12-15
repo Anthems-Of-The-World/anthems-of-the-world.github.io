@@ -730,17 +730,17 @@
     },
     {
       "slug": "tunisia",
-      "episode": null,
+      "episode": "026",
       "country": "Tunisia",
       "nativeName": "تونس",
       "category": "modern",
       "theme": "01",
       "titleEn": "Defenders of the Homeland",
-      "titleOriginal": "حماة الحمى (Humat al-Hima)",
-      "dates": "",
+      "titleOriginal": "حماة الحمى — Humat al-Hima",
+      "dates": "1957–1958; reinstated 1987",
       "languages": "Arabic",
-      "composer": "",
-      "lyricist": "",
+      "composer": "Mohammed Abdel Wahab or Ahmed Kheireddine (disputed attribution)",
+      "lyricist": "Mostafa Saadeq Al-Rafe'ie; Aboul-Qacem Echebbi",
       "flag": "cdn:tn",
       "map": [
         "788"
@@ -751,9 +751,6 @@
       "colors": [
         "#c8102e",
         "#4a0610"
-      ],
-      "verify": [
-        "Not in the Master Register yet: episode number, English title, composer, lyricist and dates must be checked before they are filled in."
       ],
       "reel": "https://www.facebook.com/reel/4665209203802977",
       "history": "",
