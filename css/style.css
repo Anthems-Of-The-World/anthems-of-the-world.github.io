@@ -178,3 +178,25 @@ main { min-height: 70vh; outline: none; }
 .footer .motto { font-family: var(--serif); color: var(--gold); letter-spacing: .05em; margin: 0 0 1rem; }
 .footer .social { display: flex; justify-content: center; gap: .8rem; flex-wrap: wrap; margin: 0 0 1rem; }
 .footer .small { font-size: .85rem; margin: 0; }
+
+/* ---------- Facebook posts ---------- */
+.welcome { padding-bottom: 0; }
+.post { max-width: 44rem; margin: 0 auto; padding: 1.4rem 1.8rem; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--radius); background: rgba(16, 34, 74, .55); font-size: 1.2rem; }
+.post p { margin: 0 0 .6rem; }
+.post p:first-child { font-family: var(--serif); color: var(--gold-light); font-size: 1.15rem; letter-spacing: .03em; }
+.post footer { margin-top: 1rem; font-size: .9rem; color: var(--muted); }
+.journey .prose { max-width: 46rem; margin: 0 auto 2rem; font-size: 1.15rem; }
+.journey .prose .lead { font-family: var(--serif); color: var(--gold-light); font-size: 1.3rem; text-align: center; }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 0 0 2.5rem; }
+.theme { position: relative; display: block; padding: 1.1rem 1.2rem 2.6rem; border-radius: var(--radius); border: 1px solid rgba(255,255,255,.1); background: rgba(16, 34, 74, .45); color: var(--ink); text-decoration: none; }
+.theme.has { border-color: var(--gold); background: linear-gradient(160deg, rgba(212,175,55,.16), rgba(16,34,74,.6)); }
+.theme.has:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+.theme .num { font-family: var(--serif); font-size: 1.6rem; font-weight: 900; color: var(--gold); opacity: .8; }
+.theme h3 { font-family: var(--serif); font-size: 1rem; letter-spacing: .05em; margin: .2rem 0 .4rem; color: var(--gold-light); }
+.theme p { margin: 0; font-size: 1rem; color: #cfd6e6; }
+.theme .status { position: absolute; left: 1.2rem; bottom: .9rem; font-family: var(--serif); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.theme.has .status { color: var(--gold); }
+.journey .sign { text-align: center; font-family: var(--serif); color: var(--gold); letter-spacing: .1em; margin: 2rem 0 1.4rem; }
+.journey .sign span { font-size: .85rem; color: var(--gold-light); letter-spacing: .04em; }
+a.badge { text-decoration: none; }
+a.badge:hover { background: rgba(212,175,55,.15); }

@@ -13,6 +13,7 @@
   const app = document.getElementById("app");
   let SITE = {};
   let ANTHEMS = [];
+  let POSTS = {};
   let worldCache = null;
 
   // ---------- helpers ----------
@@ -25,6 +26,8 @@
   };
   const byEpisode = (a, b) => (a.episode ?? "999").localeCompare(b.episode ?? "999");
   const newestFirst = (a, b) => (b.episode ?? "999").localeCompare(a.episode ?? "999");
+  const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const themeName = (code) => (POSTS.journey?.categories || []).find((c) => c.code === code)?.name || "";
   const normalize = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
   const ICONS = {
@@ -105,6 +108,13 @@
           <div class="btns">${socialButtons()}<a class="btn btn-ghost" href="#/anthems">Explore the anthems</a></div>
         </div>
       </section>
+      ${POSTS.intro ? `<section class="wrap welcome">
+        <h2 class="section-title">Welcome</h2>
+        <blockquote class="post">
+          ${POSTS.intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
+          <footer>Anthems of the World · ${fmtDate(POSTS.intro.date)} · <a href="${esc(POSTS.intro.url)}" target="_blank" rel="noopener">View on Facebook ↗</a></footer>
+        </blockquote>
+      </section>` : ""}
       <section class="wrap">
         <p class="about">${esc(SITE.about)}</p>
         <div class="stats">
@@ -113,6 +123,7 @@
           <div class="stat"><b>${hist}</b><span>Historical &amp; royal</span></div>
           <div class="stat"><b>${continents}</b><span>Continents</span></div>
         </div>
+        ${POSTS.journey ? `<div class="center"><a class="btn btn-ghost" href="#/journey">Our journey: 14 categories</a></div>` : ""}
       </section>
       <section class="wrap">
         <h2 class="section-title">Latest anthems</h2>
@@ -125,7 +136,7 @@
   // ---------- catalogue ----------
   function renderList(params) {
     setActiveNav("anthems");
-    const state = { cat: params.get("cat") || "", cont: params.get("cont") || "", q: params.get("q") || "" };
+    const state = { cat: params.get("cat") || "", cont: params.get("cont") || "", q: params.get("q") || "", theme: params.get("theme") || "" };
     app.innerHTML = `
       <section class="wrap">
         <h1 class="section-title">The anthems</h1>
@@ -137,6 +148,7 @@
           <input id="q" type="search" placeholder="Search country, title, composer…" aria-label="Search">
         </div>
         <p class="count" id="count"></p>
+        <p class="count" id="theme-note"></p>
         <div class="grid" id="grid"></div>
       </section>`;
     const grid = app.querySelector("#grid");
@@ -152,15 +164,20 @@
       const list = ANTHEMS.filter((a) =>
         (!state.cat || a.category === state.cat) &&
         (!state.cont || (a.continents || []).includes(state.cont)) &&
+        (!state.theme || a.theme === state.theme) &&
         (!needle || normalize([a.country, a.nativeName, a.titleEn, a.titleOriginal, a.composer, a.lyricist, a.languages].join(" ")).includes(needle))
       ).sort(byEpisode);
       grid.innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No anthem matches these filters yet.</p>`;
       count.textContent = `${list.length} of ${ANTHEMS.length} anthems`;
+      app.querySelector("#theme-note").innerHTML = state.theme
+        ? `Category ${esc(state.theme)} · ${esc(themeName(state.theme))} — <a href="#" id="clear-theme">show all categories</a>` : "";
+      app.querySelector("#clear-theme")?.addEventListener("click", (e) => { e.preventDefault(); state.theme = ""; update(true); });
       if (pushUrl) {
         const p = new URLSearchParams();
         if (state.cat) p.set("cat", state.cat);
         if (state.cont) p.set("cont", state.cont);
         if (state.q) p.set("q", state.q);
+        if (state.theme) p.set("theme", state.theme);
         const h = "#/anthems" + (p.toString() ? "?" + p : "");
         history.replaceState(null, "", h);
       }
@@ -222,7 +239,7 @@
               <div class="e">${esc(a.titleEn)}</div>
               <div class="badges">
                 ${a.episode ? `<span class="badge">Episode ${Number(a.episode)}</span>` : ""}
-                <span class="badge">${esc(CATEGORIES[a.category] || "")}</span>
+                ${a.theme && themeName(a.theme) ? `<a class="badge" href="#/anthems?theme=${esc(a.theme)}">${esc(a.theme)} · ${esc(themeName(a.theme))}</a>` : `<span class="badge">${esc(CATEGORIES[a.category] || "")}</span>`}
                 ${(a.continents || []).map((c) => `<span class="badge">${esc(c)}</span>`).join("")}
               </div>
             </div>
@@ -235,6 +252,35 @@
           </article>
         </div>
         ${related.length ? `<div class="more"><h2 class="section-title">More from ${esc((a.continents || [])[0] || "the world")}</h2><div class="grid">${related.map(card).join("")}</div></div>` : ""}
+      </section>`;
+  }
+
+  // ---------- journey (long Facebook post of 6 Dec 2026) ----------
+  function renderJourney() {
+    setActiveNav("journey");
+    const j = POSTS.journey;
+    if (!j) { renderHome(); return; }
+    const counts = {};
+    ANTHEMS.forEach((a) => { counts[a.theme] = (counts[a.theme] || 0) + 1; });
+    app.innerHTML = `
+      <section class="wrap journey">
+        <h1 class="section-title">${esc(j.title)}</h1>
+        <p class="section-sub">From our Facebook page · ${fmtDate(j.date)} · <a href="${esc(j.url)}" target="_blank" rel="noopener">View the post ↗</a></p>
+        <div class="prose">${j.before.map((p, i) => `<p${i === 0 ? ' class="lead"' : ""}>${esc(p)}</p>`).join("")}</div>
+        <div class="themes">
+          ${j.categories.map((c) => {
+            const n = counts[c.code] || 0;
+            return `<${n ? `a href="#/anthems?theme=${esc(c.code)}"` : "div"} class="theme${n ? " has" : ""}">
+              <span class="num">${esc(c.code)}</span>
+              <h3>${esc(c.name)}</h3>
+              <p>${esc(c.text)}</p>
+              <span class="status">${n ? `${n} anthem${n > 1 ? "s" : ""} — explore →` : "Coming soon"}</span>
+            </${n ? "a" : "div"}>`;
+          }).join("")}
+        </div>
+        <div class="prose">${j.after.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        <p class="sign">ANTHEMS OF THE WORLD<br><span>Every Nation Has a Voice. Every Anthem Tells a Story.</span></p>
+        <div class="btns">${socialButtons()}</div>
       </section>`;
   }
 
@@ -335,6 +381,7 @@
     if (parts[0] === "anthems") renderList(new URLSearchParams(query || ""));
     else if (parts[0] === "anthem" && parts[1]) renderAnthem(decodeURIComponent(parts[1]));
     else if (parts[0] === "map") renderMap();
+    else if (parts[0] === "journey") renderJourney();
     else renderHome();
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
@@ -343,8 +390,10 @@
   Promise.all([
     fetch("data/site.json").then((r) => r.json()),
     fetch("data/anthems.json").then((r) => r.json()),
-  ]).then(([site, data]) => {
+    fetch("data/posts.json").then((r) => r.json()).catch(() => ({})),
+  ]).then(([site, data, posts]) => {
     SITE = site;
+    POSTS = posts;
     ANTHEMS = data.anthems;
     document.getElementById("footer-social").innerHTML = socialButtons();
     window.addEventListener("hashchange", route);

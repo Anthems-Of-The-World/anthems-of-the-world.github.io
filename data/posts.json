@@ -1,0 +1,46 @@
+{
+  "intro": {
+    "date": "2026-11-15",
+    "url": "https://www.facebook.com/AnthemsOTWorld/posts/pfbid02BUspk9JUNJ9nfWpoQRdCRcTE1XgBZQ1YsurhLzveDwgFX2ibL6MxtchHo4w6hbtDl",
+    "paragraphs": [
+      "Listen to the Anthems of the World with lyrics.",
+      "Anthems of modern countries, anthems of non existing countries, anthems of empires, anthems of different time periods."
+    ]
+  },
+  "journey": {
+    "date": "2026-12-06",
+    "url": "https://www.facebook.com/AnthemsOTWorld/posts/pfbid03JFWYa8777HPEGYZ6JxHzR88Eh4ck9ZZSSTZaqVTJy3S3ZJQu86McSKzt6Z7Rtwml",
+    "title": "Anthems of the World — A Musical Journey Through History",
+    "before": [
+      "Every nation has a voice. Every anthem tells a story.",
+      "It carries within its melody and lyrics the memories, struggles, hopes, traditions and dreams of generations.",
+      "As we celebrate the completion of our first 20 episodes, Anthems of the World is expanding its horizons, inviting you on an even more fascinating journey through music, history and cultures across the globe.",
+      "From modern nations to vanished empires, from royal palaces to revolutionary movements, and from forgotten kingdoms to international organizations, our journey will unfold through 14 thematic categories:"
+    ],
+    "categories": [
+      { "code": "01", "name": "Modern Nations", "text": "The national anthems of today's countries." },
+      { "code": "02", "name": "Historical Nations", "text": "The musical legacy of states that no longer exist." },
+      { "code": "03", "name": "Empires & Kingdoms", "text": "The anthems of once-powerful empires and historic kingdoms." },
+      { "code": "04", "name": "Soviet Republics", "text": "The musical heritage of the former Soviet Socialist Republics." },
+      { "code": "05", "name": "Regions & Autonomous Nations", "text": "The distinctive voices of regions, autonomous territories and cultural nations." },
+      { "code": "06", "name": "Disputed & Limited-Recognition States", "text": "Anthems of territories and states with complex international recognition." },
+      { "code": "07", "name": "International Organizations", "text": "Music that represents cooperation and unity beyond national borders." },
+      { "code": "08", "name": "Royal & Imperial Anthems", "text": "The ceremonial music of monarchs, royal houses and imperial dynasties." },
+      { "code": "09", "name": "Revolutionary Anthems", "text": "Songs of revolution, resistance and liberation movements." },
+      { "code": "10", "name": "Military & Ceremonial Anthems", "text": "Military anthems, historic marches and ceremonial compositions." },
+      { "code": "11", "name": "Ancient Empires", "text": "Historical musical heritage and clearly identified musical reconstructions of ancient civilizations." },
+      { "code": "12", "name": "Former National Anthems", "text": "Forgotten or replaced anthems of countries that still exist today." },
+      { "code": "13", "name": "Universal & Cultural Anthems", "text": "Music celebrating humanity, cultural identity and shared aspirations." },
+      { "code": "14", "name": "Sports Anthems & Events", "text": "The iconic music of the world's greatest sporting events, from the Olympic Games and the FIFA World Cup to the UEFA Champions League, Formula 1 and beyond." }
+    ],
+    "after": [
+      "A celebration of the melodies that unite millions of fans, inspire athletes and capture the timeless spirit of competition, passion, achievement and international unity.",
+      "Alongside these categories, our special collections will feature rare historical recordings, forgotten anthems, orchestral and choral performances, and exclusive musical productions through the Stendor Concert Hall Edition.",
+      "Our mission is to explore, celebrate and preserve the world's musical and historical heritage, with respect for every culture, nation and historical identity, beyond political and ideological boundaries.",
+      "Because an anthem is more than a melody. It is a reflection of identity, a witness to history and a living fragment of humanity's collective memory.",
+      "14 categories. Hundreds of stories. One world of music.",
+      "Stay with us as we rediscover the world, one anthem at a time.",
+      "The journey has only just begun."
+    ]
+  }
+}

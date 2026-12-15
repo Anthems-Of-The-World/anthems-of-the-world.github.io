@@ -29,7 +29,7 @@ META = {
     "007": dict(slug="japan", flag="cdn:jp", map=["392"], continents=["Asia"], colors=["#26324a", "#bc002d"]),
     "008": dict(slug="czechoslovakia", flag="cdn:cz", map=["203", "703"], continents=["Europe"], colors=["#11457e", "#0a2440"]),
     "009": dict(slug="austria-hungary", flag="local:austria-hungary",
-                map=["040", "348", "203", "703", "705", "191", "070"], continents=["Europe"], colors=["#5b4a1e", "#1e1a10"]),
+                map=["040", "348", "203", "703", "705", "191", "070"], continents=["Europe"], theme="03", colors=["#5b4a1e", "#1e1a10"]),
     "010": dict(slug="israel", flag="cdn:il", map=["376"], continents=["Asia"], colors=["#0038b8", "#0a1f52"]),
     "011": dict(slug="brazil", flag="cdn:br", map=["076"], continents=["South America"], colors=["#009c3b", "#002776"]),
     "012": dict(slug="india", flag="cdn:in", map=["356"], continents=["Asia"], colors=["#c96a10", "#0b5a2c"]),
@@ -45,7 +45,7 @@ META = {
     "021": dict(slug="zadok-the-priest", flag="local:crown", map=["826"], continents=["Europe"],
                 category="royal", colors=["#5a1a6e", "#1c0b26"]),
     "022": dict(slug="sweden", flag="cdn:se", map=["752"], continents=["Europe"], colors=["#006aa7", "#04304c"]),
-    "023": dict(slug="german-empire", flag="local:german-empire", map=["276"], continents=["Europe"],
+    "023": dict(slug="german-empire", flag="local:german-empire", map=["276"], continents=["Europe"], theme="03",
                 colors=["#3a3a3a", "#5c0a0a"]),
     "024": dict(slug="australia", flag="cdn:au", map=["036"], continents=["Oceania"], colors=["#012169", "#0a1238"]),
     "025": dict(slug="ukraine", flag="cdn:ua", map=["804"], continents=["Europe"], colors=["#0057b7", "#6b5600"]),
@@ -53,7 +53,7 @@ META = {
 
 # Anthems on the Facebook page that are not (yet) in the Master Register.
 EXTRA = [
-    dict(slug="tunisia", episode=None, country="Tunisia", nativeName="تونس", category="modern",
+    dict(slug="tunisia", episode=None, country="Tunisia", nativeName="تونس", category="modern", theme="01",
          titleEn="Defenders of the Homeland", titleOriginal="حماة الحمى (Humat al-Hima)",
          dates="", languages="Arabic", composer="", lyricist="",
          flag="cdn:tn", map=["788"], continents=["Africa"], colors=["#c8102e", "#4a0610"],
@@ -89,12 +89,15 @@ def main(csv_path):
         m = dict(META[ep])
         era = r[idx["Era"]].strip()
         category = m.pop("category", None) or ("modern" if era.startswith("Current") else "historical")
+        # theme = number of the 14 thematic categories (Facebook post of 6 Dec 2026 / register CAT-xx)
+        theme = m.pop("theme", None) or {"modern": "01", "royal": "08"}.get(category, "02")
         entry = dict(
             slug=m.pop("slug"),
             episode=ep,
             country=r[idx["Country / Entity"]].strip(),
             nativeName=r[idx["Native name"]].strip(),
             category=category,
+            theme=theme,
             titleEn=r[idx["Anthem title"]].strip(),
             titleOriginal=r[idx["Original title"]].strip(),
             dates=r[idx["Version / dates"]].strip(),

@@ -7,6 +7,8 @@ made for GitHub Pages. Language of the site: English.
 - `index.html`, `css/style.css`, `js/app.js` — the site (hash routes: `#/`, `#/anthems`, `#/anthem/<slug>`, `#/map`).
 - `data/anthems.json` — one entry per anthem. **This is the only file to edit when adding an anthem.**
 - `data/site.json` — page name, tagline, Facebook and Messenger links.
+- `data/posts.json` — two Facebook text posts shown on the site: the welcome post (home) and the
+  "Musical Journey" post with the 14 categories (`#/journey`). Each anthem has a `theme` (01–14).
 - `assets/flags/` — simplified flags of historical states (modern flags come from flagcdn.com).
 - `tools/build_data.py` — rebuilds `anthems.json` from a CSV export of the Master Register
   (keeps hand-edited fields: `reel`, `history`, `lyrics`, `verify`). The CSV stays in `private/` (not committed).
@@ -19,8 +21,6 @@ The anthem page then embeds it. `lyrics` is a list of stanzas; each stanza is a 
 `python -m http.server 8765` in this folder, then open http://localhost:8765.
 
 ## Open points (to check — nothing here was invented)
-- Reel links: none yet (the user will send them).
-- Messenger link: empty in `data/site.json` until the page username is known.
 - Tunisia: on Facebook but not in the Master Register; English title, episode number, composer, lyricist, dates to check.
 - History texts and lyrics/translations: empty; to be filled only from verified sources
   (official or own translations, because some modern translations are copyrighted).
