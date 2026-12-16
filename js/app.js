@@ -27,6 +27,7 @@
   const byEpisode = (a, b) => (a.episode ?? "999").localeCompare(b.episode ?? "999");
   const newestFirst = (a, b) => (b.episode ?? "999").localeCompare(a.episode ?? "999");
   const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const themesOf = (a) => [a.theme, ...(a.alsoThemes || [])].filter(Boolean);
   const themeName = (code) => (POSTS.journey?.categories || []).find((c) => c.code === code)?.name || "";
   const normalize = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -164,7 +165,7 @@
       const list = ANTHEMS.filter((a) =>
         (!state.cat || a.category === state.cat) &&
         (!state.cont || (a.continents || []).includes(state.cont)) &&
-        (!state.theme || a.theme === state.theme) &&
+        (!state.theme || themesOf(a).includes(state.theme)) &&
         (!needle || normalize([a.country, a.nativeName, a.titleEn, a.titleOriginal, a.composer, a.lyricist, a.languages].join(" ")).includes(needle))
       ).sort(byEpisode);
       grid.innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No anthem matches these filters yet.</p>`;
@@ -239,7 +240,7 @@
               <div class="e">${esc(a.titleEn)}</div>
               <div class="badges">
                 ${a.episode ? `<span class="badge">Episode ${Number(a.episode)}</span>` : ""}
-                ${a.theme && themeName(a.theme) ? `<a class="badge" href="#/anthems?theme=${esc(a.theme)}">${esc(a.theme)} · ${esc(themeName(a.theme))}</a>` : `<span class="badge">${esc(CATEGORIES[a.category] || "")}</span>`}
+                ${themesOf(a).filter(themeName).length ? themesOf(a).filter(themeName).map((t) => `<a class="badge" href="#/anthems?theme=${esc(t)}">${esc(t)} · ${esc(themeName(t))}</a>`).join("") : `<span class="badge">${esc(CATEGORIES[a.category] || "")}</span>`}
                 ${(a.continents || []).map((c) => `<span class="badge">${esc(c)}</span>`).join("")}
               </div>
             </div>
@@ -261,7 +262,7 @@
     const j = POSTS.journey;
     if (!j) { renderHome(); return; }
     const counts = {};
-    ANTHEMS.forEach((a) => { counts[a.theme] = (counts[a.theme] || 0) + 1; });
+    ANTHEMS.forEach((a) => themesOf(a).forEach((t) => { counts[t] = (counts[t] || 0) + 1; }));
     app.innerHTML = `
       <section class="wrap journey">
         <h1 class="section-title">${esc(j.title)}</h1>

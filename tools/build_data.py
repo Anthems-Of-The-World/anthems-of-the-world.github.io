@@ -55,7 +55,7 @@ META = {
 # Anthems on the Facebook page that are not (yet) in the Master Register.
 EXTRA = []
 
-HAND_FIELDS = ("reel", "history", "lyrics", "verify", "notes")
+HAND_FIELDS = ("reel", "history", "lyrics", "verify", "notes", "alsoThemes")
 
 
 def clean_lang(s):

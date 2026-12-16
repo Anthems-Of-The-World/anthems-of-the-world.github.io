@@ -614,7 +614,10 @@
       ],
       "reel": "https://www.facebook.com/reel/960058940371865",
       "history": "George Frideric Handel wrote Zadok the Priest for the coronation of King George II in 1727, with words from the Bible about the anointing of King Solomon. It has been sung at every British coronation since. Its sound inspired Tony Britten's UEFA Champions League anthem of 1992.",
-      "lyrics": []
+      "lyrics": [],
+      "alsoThemes": [
+        "14"
+      ]
     },
     {
       "slug": "sweden",
