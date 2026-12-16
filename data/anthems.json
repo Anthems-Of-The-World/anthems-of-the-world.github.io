@@ -614,10 +614,10 @@
       ],
       "reel": "https://www.facebook.com/reel/960058940371865",
       "history": "George Frideric Handel wrote Zadok the Priest for the coronation of King George II in 1727, with words from the Bible about the anointing of King Solomon. It has been sung at every British coronation since. Its sound inspired Tony Britten's UEFA Champions League anthem of 1992.",
-      "lyrics": [],
       "alsoThemes": [
         "14"
-      ]
+      ],
+      "lyrics": []
     },
     {
       "slug": "sweden",
@@ -757,6 +757,34 @@
       ],
       "reel": "https://www.facebook.com/reel/4665209203802977",
       "history": "\"Humat al-Hima\" (Defenders of the Homeland) uses words by the Egyptian poet Mostafa Sadeq Al-Rafe'ie, with closing verses by the Tunisian poet Aboul-Qacem Echebbi. It was used briefly after independence, then replaced in 1958 by \"Ala Khallidi\". It returned as the national anthem in November 1987.",
+      "lyrics": []
+    },
+    {
+      "slug": "angola",
+      "episode": "027",
+      "country": "Angola",
+      "nativeName": "Angola",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "Forward, Angola!",
+      "titleOriginal": "Angola Avante!",
+      "dates": "Adopted 11 November 1975; constitutional confirmation 21 January 2010",
+      "languages": "Portuguese",
+      "composer": "Rui Vieira Dias Mingas",
+      "lyricist": "Manuel Rui Alves Monteiro",
+      "flag": "cdn:ao",
+      "map": [
+        "024"
+      ],
+      "continents": [
+        "Africa"
+      ],
+      "colors": [
+        "#cc092f",
+        "#1a1a1a"
+      ],
+      "reel": "https://www.facebook.com/reel/1382941650483719",
+      "history": "Angola Avante! was adopted on 11 November 1975, the day Angola became independent from Portugal after a long war of liberation. The music is by Rui Mingas and the words by the writer Manuel Rui. The 2010 Constitution confirmed it as the national anthem.",
       "lyrics": []
     }
   ]
