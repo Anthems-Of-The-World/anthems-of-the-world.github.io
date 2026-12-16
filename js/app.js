@@ -389,9 +389,9 @@
   }
 
   Promise.all([
-    fetch("data/site.json").then((r) => r.json()),
-    fetch("data/anthems.json").then((r) => r.json()),
-    fetch("data/posts.json").then((r) => r.json()).catch(() => ({})),
+    fetch("data/site.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch("data/anthems.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch("data/posts.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({})),
   ]).then(([site, data, posts]) => {
     SITE = site;
     POSTS = posts;
