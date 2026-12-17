@@ -306,7 +306,7 @@
           <button class="chip" data-mode="past" aria-pressed="false">Historical &amp; royal</button>
         </div>
         <div class="map-box" id="mapbox"><div class="map-error">Loading the map…</div><div class="map-tip" id="tip"></div></div>
-        <div class="map-legend"><span><i style="background:var(--gold)"></i>Modern anthem</span><span><i style="background:#b0702e"></i>Historical or royal anthem only</span><span><i style="background:#26365a"></i>Coming later</span></div>
+        <div class="map-legend"><span><i style="background:var(--gold)"></i>Modern anthem</span><span><i style="background:#b0702e"></i>Historical or royal anthem only</span><span><i style="background:repeating-linear-gradient(45deg,#d4af37 0 3px,#b0702e 3px 6px)"></i>Both</span><span><i style="background:#26365a"></i>Coming later</span></div>
         <div class="map-pick" id="pick"></div>
       </section>`;
     const box = app.querySelector("#mapbox");
@@ -327,6 +327,11 @@
       const proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [W - 8, H - 8]], { type: "Sphere" });
       const path = d3.geoPath(proj);
       const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "World map of anthems");
+      // Stripes for countries that have both a modern and a historical anthem (e.g. Kazakhstan: own anthem + USSR)
+      const pat = svg.append("defs").append("pattern").attr("id", "both-stripes").attr("patternUnits", "userSpaceOnUse")
+        .attr("width", 6).attr("height", 6).attr("patternTransform", "rotate(45)");
+      pat.append("rect").attr("width", 6).attr("height", 6).attr("fill", "#d4af37");
+      pat.append("rect").attr("width", 3).attr("height", 6).attr("fill", "#b0702e");
       svg.append("path").attr("class", "grat").attr("d", path(d3.geoGraticule10()));
       svg.append("path").attr("class", "sphere").attr("d", path({ type: "Sphere" }));
       const lands = svg.append("g").selectAll("path").data(features).join("path").attr("d", path);
@@ -341,7 +346,9 @@
         lands.attr("class", (f) => {
           const list = anthemsFor(f);
           if (!list.length) return "land";
-          return list.some((a) => a.category === "modern" || a.category === "cultural") ? "land has" : "land has hist";
+          const now = list.some((a) => a.category === "modern" || a.category === "cultural");
+          const past = list.some((a) => a.category !== "modern" && a.category !== "cultural");
+          return now && past ? "land has both" : now ? "land has" : "land has hist";
         });
       }
       paint();

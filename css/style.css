@@ -165,6 +165,8 @@ main { min-height: 70vh; outline: none; }
 .map-box .land.has { fill: var(--gold); cursor: pointer; }
 .map-box .land.has:hover, .map-box .land.has.hl { fill: var(--gold-light); }
 .map-box .land.hist { fill: #b0702e; }
+.map-box .land.both { fill: url(#both-stripes); }
+.map-box .land.both:hover, .map-box .land.both.hl { fill: var(--gold-light); }
 .map-box .sphere { fill: none; stroke: rgba(212,175,55,.25); }
 .map-box .grat { fill: none; stroke: rgba(255,255,255,.06); }
 .map-tip { position: absolute; pointer-events: none; background: rgba(5,12,31,.95); border: 1px solid var(--gold); color: var(--ink); padding: .35rem .7rem; border-radius: 8px; font-size: .95rem; white-space: nowrap; display: none; z-index: 5; }
