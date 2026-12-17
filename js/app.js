@@ -23,8 +23,13 @@
     const [kind, code] = (a.flag || "").split(":");
     if (kind === "cdn") return `https://flagcdn.com/w320/${code}.png`;
     if (kind === "local") return `assets/flags/${code}.svg`;
+    if (kind === "img") return `assets/images/${code}`;
     return "assets/favicon.svg";
   };
+  const titleOf = (a) => a.cardTitle || a.country;
+  const flagTag = (a, cls = "flag", lazy = true) => (a.flag || "").startsWith("img:")
+    ? `<img class="${cls} art" src="${flagSrc(a)}" alt="${esc(a.imageAlt || titleOf(a))}"${lazy ? ' loading="lazy"' : ""}>`
+    : `<img class="${cls}" src="${flagSrc(a)}" alt="Flag: ${esc(a.country)}"${lazy ? ' loading="lazy"' : ""}>`;
   const byEpisode = (a, b) => (a.episode ?? "999").localeCompare(b.episode ?? "999");
   const newestFirst = (a, b) => (b.episode ?? "999").localeCompare(a.episode ?? "999");
   const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -51,8 +56,8 @@
     return `<a class="card" href="#/anthem/${esc(a.slug)}" style="--c1:${esc(a.colors?.[0] || "")};--c2:${esc(a.colors?.[1] || "")}">
       ${a.reel ? `<span class="play" title="Reel available">${ICONS.play}</span>` : ""}
       <div class="kicker">ANTHEMS OF THE WORLD</div>
-      <div class="country">${esc(a.country)}</div>
-      <img class="flag" src="${flagSrc(a)}" alt="Flag: ${esc(a.country)}" loading="lazy">
+      <div class="country">${esc(titleOf(a))}</div>
+      ${flagTag(a)}
       ${orig}
       <div class="t-en">${esc(a.titleEn)}</div>
       <div class="foot">${esc(foot)}</div>
@@ -201,8 +206,8 @@
     }
     return `<div class="card reel-placeholder" style="--c1:${esc(a.colors?.[0] || "")};--c2:${esc(a.colors?.[1] || "")}">
         <div class="kicker">ANTHEMS OF THE WORLD</div>
-        <div class="country">${esc(a.country)}</div>
-        <img class="flag" src="${flagSrc(a)}" alt="Flag: ${esc(a.country)}">
+        <div class="country">${esc(titleOf(a))}</div>
+        ${flagTag(a, "flag", false)}
         <div class="note">The reel will appear here soon.</div>
         <div class="foot">Anthems of the World</div>
       </div>
@@ -224,7 +229,7 @@
       app.innerHTML = `<section class="wrap"><p class="empty">Anthem not found. <a href="#/anthems">Back to all anthems</a></p></section>`;
       return;
     }
-    document.title = `${a.country} — ${a.titleEn} · Anthems of the World`;
+    document.title = `${titleOf(a)} — ${a.titleEn} · Anthems of the World`;
     const facts = [
       ["Composer", a.composer], ["Lyrics", a.lyricist], ["In use", a.dates], ["Language", a.languages],
     ].filter(([, v]) => v);
@@ -236,8 +241,8 @@
         <div class="anthem">
           <div class="reel-box">${reelEmbed(a)}</div>
           <article>
-            <h1>${esc(a.country)}</h1>
-            ${a.nativeName && a.nativeName !== a.country ? `<div class="native" dir="auto">${esc(a.nativeName)}</div>` : ""}
+            <h1>${esc(titleOf(a))}</h1>
+            ${a.cardTitle ? `<div class="native">${esc(a.country)}</div>` : a.nativeName && a.nativeName !== a.country ? `<div class="native" dir="auto">${esc(a.nativeName)}</div>` : ""}
             <div class="titles">
               ${a.titleOriginal && a.titleOriginal !== a.titleEn ? `<div class="o" dir="auto">${esc(a.titleOriginal)}</div>` : ""}
               <div class="e">${esc(a.titleEn)}</div>

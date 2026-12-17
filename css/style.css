@@ -201,3 +201,7 @@ main { min-height: 70vh; outline: none; }
 .journey .sign span { font-size: .85rem; color: var(--gold-light); letter-spacing: .04em; }
 a.badge { text-decoration: none; }
 a.badge:hover { background: rgba(212,175,55,.15); }
+
+/* Special episodes: artwork instead of a flag */
+.card .flag.art { height: 150px; width: auto; max-width: 86%; object-fit: cover; border: 1px solid rgba(212,175,55,.55); }
+.reel-placeholder .flag.art { height: 220px; width: auto; }

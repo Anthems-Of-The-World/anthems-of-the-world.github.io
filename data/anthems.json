@@ -797,19 +797,21 @@
       "titleEn": "Silent Night",
       "titleOriginal": "Stille Nacht, heilige Nacht",
       "dates": "Lyrics 1816; music and first performance 24 December 1818; Christmas Truce 1914",
-      "languages": "German",
+      "languages": "Choral performance; no scrolling lyrics",
       "composer": "Franz Xaver Gruber",
       "lyricist": "Joseph Mohr",
-      "flag": "cdn:at",
+      "flag": "img:silent-night-truce-1914.webp",
       "map": [
         "040"
       ],
       "continents": [
         "Europe"
       ],
+      "cardTitle": "Stille Nacht",
+      "imageAlt": "Christmas Truce 1914 (Frederic Villiers, Illustrated London News, 1915)",
       "colors": [
-        "#1f3d2b",
-        "#0b1a12"
+        "#34363b",
+        "#0c0d0f"
       ],
       "reel": "https://www.facebook.com/reel/1150029207909083",
       "history": "Silent Night was written in Austria: Joseph Mohr wrote the words in 1816, and Franz Xaver Gruber set them to music two years later. It was first sung on Christmas Eve 1818 in the church of Oberndorf, near Salzburg. During the Christmas Truce of 1914, soldiers on both sides of the Western Front sang it in their own languages. Today it is sung around the world in hundreds of languages.",
