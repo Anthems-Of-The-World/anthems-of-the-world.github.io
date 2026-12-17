@@ -6,6 +6,7 @@
     modern: "Modern nations",
     historical: "Historical nations & empires",
     royal: "Royal anthems",
+    cultural: "Cultural & special",
   };
   const CONTINENTS = ["Africa", "Asia", "Europe", "North America", "Oceania", "South America"];
   const WORLD_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
@@ -96,7 +97,8 @@
   function renderHome() {
     setActiveNav("home");
     const modern = ANTHEMS.filter((a) => a.category === "modern").length;
-    const hist = ANTHEMS.length - modern;
+    const cultural = ANTHEMS.filter((a) => a.category === "cultural").length;
+    const hist = ANTHEMS.length - modern - cultural;
     const continents = new Set(ANTHEMS.flatMap((a) => a.continents || [])).size;
     const latest = [...ANTHEMS].sort(newestFirst).slice(0, 8);
     app.innerHTML = `
@@ -122,6 +124,7 @@
           <div class="stat"><b>${ANTHEMS.length}</b><span>Anthems</span></div>
           <div class="stat"><b>${modern}</b><span>Modern nations</span></div>
           <div class="stat"><b>${hist}</b><span>Historical &amp; royal</span></div>
+          ${cultural ? `<div class="stat"><b>${cultural}</b><span>Cultural &amp; special</span></div>` : ""}
           <div class="stat"><b>${continents}</b><span>Continents</span></div>
         </div>
         ${POSTS.journey ? `<div class="center"><a class="btn btn-ghost" href="#/journey">Our journey: 14 categories</a></div>` : ""}
@@ -326,14 +329,14 @@
       function anthemsFor(f) {
         const list = territory[keyOf(f)] || [];
         if (mode === "modern") return list.filter((a) => a.category === "modern");
-        if (mode === "past") return list.filter((a) => a.category !== "modern");
+        if (mode === "past") return list.filter((a) => a.category !== "modern" && a.category !== "cultural");
         return list;
       }
       function paint() {
         lands.attr("class", (f) => {
           const list = anthemsFor(f);
           if (!list.length) return "land";
-          return list.some((a) => a.category === "modern") ? "land has" : "land has hist";
+          return list.some((a) => a.category === "modern" || a.category === "cultural") ? "land has" : "land has hist";
         });
       }
       paint();

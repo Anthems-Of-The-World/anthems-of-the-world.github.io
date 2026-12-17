@@ -50,6 +50,8 @@ META = {
     "024": dict(slug="australia", flag="cdn:au", map=["036"], continents=["Oceania"], colors=["#012169", "#0a1238"]),
     "026": dict(slug="tunisia", flag="cdn:tn", map=["788"], continents=["Africa"], colors=["#c8102e", "#4a0610"]),
     "025": dict(slug="ukraine", flag="cdn:ua", map=["804"], continents=["Europe"], colors=["#0057b7", "#6b5600"]),
+    "028": dict(slug="silent-night", flag="cdn:at", map=["040"], continents=["Europe"], category="cultural", theme="13",
+                colors=["#1f3d2b", "#0b1a12"]),
     "027": dict(slug="angola", flag="cdn:ao", map=["024"], continents=["Africa"], colors=["#cc092f", "#1a1a1a"]),
 }
 

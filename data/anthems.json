@@ -786,6 +786,34 @@
       "reel": "https://www.facebook.com/reel/1382941650483719",
       "history": "Angola Avante! was adopted on 11 November 1975, the day Angola became independent from Portugal after a long war of liberation. The music is by Rui Mingas and the words by the writer Manuel Rui. The 2010 Constitution confirmed it as the national anthem.",
       "lyrics": []
+    },
+    {
+      "slug": "silent-night",
+      "episode": "028",
+      "country": "Austria — Christmas Special",
+      "nativeName": "Stille Nacht",
+      "category": "cultural",
+      "theme": "13",
+      "titleEn": "Silent Night",
+      "titleOriginal": "Stille Nacht, heilige Nacht",
+      "dates": "Lyrics 1816; music and first performance 24 December 1818; Christmas Truce 1914",
+      "languages": "German",
+      "composer": "Franz Xaver Gruber",
+      "lyricist": "Joseph Mohr",
+      "flag": "cdn:at",
+      "map": [
+        "040"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#1f3d2b",
+        "#0b1a12"
+      ],
+      "reel": "https://www.facebook.com/reel/1150029207909083",
+      "history": "Silent Night was written in Austria: Joseph Mohr wrote the words in 1816, and Franz Xaver Gruber set them to music two years later. It was first sung on Christmas Eve 1818 in the church of Oberndorf, near Salzburg. During the Christmas Truce of 1914, soldiers on both sides of the Western Front sang it in their own languages. Today it is sung around the world in hundreds of languages.",
+      "lyrics": []
     }
   ]
 }
