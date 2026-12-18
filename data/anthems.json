@@ -816,6 +816,34 @@
       "reel": "https://www.facebook.com/reel/1150029207909083",
       "history": "Silent Night was written in Austria: Joseph Mohr wrote the words in 1816, and Franz Xaver Gruber set them to music two years later. It was first sung on Christmas Eve 1818 in the church of Oberndorf, near Salzburg. During the Christmas Truce of 1914, soldiers on both sides of the Western Front sang it in their own languages. Today it is sung around the world in hundreds of languages.",
       "lyrics": []
+    },
+    {
+      "slug": "uruguay",
+      "episode": "029",
+      "country": "Uruguay",
+      "nativeName": "República Oriental del Uruguay",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "National Anthem of Uruguay",
+      "titleOriginal": "Himno Nacional de Uruguay (Orientales, la Patria o la tumba)",
+      "dates": "Lyrics 1833, revised 1845; music adopted 1848; arrangements 1934/1938",
+      "languages": "Spanish",
+      "composer": "Francisco José Debali (with Fernando Quijano)",
+      "lyricist": "Francisco Acuña de Figueroa",
+      "flag": "cdn:uy",
+      "map": [
+        "858"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "colors": [
+        "#0038a8",
+        "#0a1a40"
+      ],
+      "reel": "https://www.facebook.com/reel/1724767159230254",
+      "history": "Francisco Acuña de Figueroa wrote the words in 1833, a few years after Uruguay became independent, and revised them in 1845. The music by Francisco José Debali was adopted in 1848. Its chorus, \"Orientales, la Patria o la tumba\" (Easterners, the homeland or the grave), recalls the country's old name, the Banda Oriental. With its long instrumental introduction, the full version lasts more than four minutes.",
+      "lyrics": []
     }
   ]
 }
