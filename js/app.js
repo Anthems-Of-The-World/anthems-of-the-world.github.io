@@ -69,6 +69,102 @@
   }
 
   // ---------- home ----------
+  // Sunset landscape of world monuments in three layers: far (hazy), middle (translucent), front (dark, rim-lit).
+  function landscapeSVG() {
+    const onion = (cx, base, w, h) =>
+      `M${cx - w / 2} ${base}C${cx - w / 2} ${base - h * 0.45} ${cx - w * 0.78} ${base - h * 0.62} ${cx} ${base - h}` +
+      `C${cx + w * 0.78} ${base - h * 0.62} ${cx + w / 2} ${base - h * 0.45} ${cx + w / 2} ${base}Z`;
+    // Colosseum: three storeys of arches and an attic with small windows; the outer ring is broken on the right.
+    const arches = [];
+    const limits = [214, 196, 172];
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 11; i++) {
+      const x = 30 + i * 18, yb = 276 - r * 20;
+      if (x + 11 < limits[r]) arches.push(`M${x} ${yb}v-9a5.5 5.5 0 0 1 11 0v9z`);
+    }
+    for (let i = 0; i < 7; i++) arches.push(`M${34 + i * 18} 208h6v6h-6z`);
+    const tiers = [];
+    for (let k = 0; k < 5; k++) {
+      const cx = 640, w = 62 - k * 10, y = 262 - k * 19;
+      tiers.push(`M${cx - w * 0.3} ${y + 19}V${y + 8}h${w * 0.6}V${y + 19}z`);
+      tiers.push(`M${cx - w / 2 - 6} ${y + 4}Q${cx - w / 2 + 4} ${y + 7} ${cx - w / 4} ${y}H${cx + w / 4}Q${cx + w / 2 - 4} ${y + 7} ${cx + w / 2 + 6} ${y + 4}L${cx + w / 2 - 4} ${y + 9}H${cx - w / 2 + 4}z`);
+    }
+    const cols = Array.from({ length: 8 }, (_, i) => `M${262 + i * 21} 246V216h9v30z`).join("");
+    return `
+    <svg class="skyline" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".35" stop-color="#f6b25a" stop-opacity=".9"/><stop offset="1" stop-color="#e0703a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2142"/><stop offset="1" stop-color="#070b1c"/></linearGradient>
+        <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a68"/><stop offset="1" stop-color="#241d40"/></linearGradient>
+        <filter id="haze" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.4"/></filter>
+        <filter id="brush" x="-2%" y="-2%" width="104%" height="104%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="2.6"/>
+        </filter>
+      </defs>
+      <circle cx="640" cy="236" r="120" fill="url(#sun)" opacity=".75"/>
+      <circle cx="640" cy="236" r="34" fill="#ffd78c" opacity=".55"/>
+
+      <g class="far" fill="#7a5a86" opacity=".52" filter="url(#haze)">
+        <path d="M0 262C90 236 170 246 260 240S430 226 520 236 720 232 820 226 1010 214 1100 226 1200 232 1200 232V300H0z"/>
+        <path d="M512 262V232h138v30zM548 232c0-26 14-38 33-50 19 12 33 24 33 50z"/>
+        <path d="M578 186l3-14 3 14zM520 232v-44h7v44zM635 232v-44h7v44zM520 188l3.5-8 3.5 8zM635 188l3.5-8 3.5 8z"/>
+        <path d="M590 262C636 240 682 212 706 190H730C754 212 800 240 846 262z"/>
+        <path d="M706 190 692 205 702 202 709 210 717 201 725 209 733 201 744 205 730 190z" fill="#f3e6ee" opacity=".8"/>
+        <path d="M1040 236l20-14 18 6 22-16 20 8 22-12 20 6 38-6V262h-160z"/>
+        <path d="M1060 222v-8h5v8zM1098 212v-8h5v8zM1140 210v-8h5v8z"/>
+      </g>
+
+      <g class="pyramids" fill="#6e4f7e" opacity=".7" filter="url(#haze)">
+        <path d="M70 262 190 156 310 262zM250 262 340 186 430 262zM410 262 450 226 490 262z"/>
+        <path d="M190 156 226 262M340 186 366 262M450 226 462 262" fill="none" stroke="#f2a65e" stroke-opacity=".45" stroke-width="1.2"/>
+      </g>
+
+      <g class="mid" fill="url(#mid)" opacity=".78" filter="url(#brush)" stroke="#f0a050" stroke-opacity=".18" stroke-width=".7">
+        <path fill-rule="evenodd" d="M22 282V200Q80 192 150 197L152 216 166 218 170 236 186 240 190 256 214 260 220 282z${arches.join("")}"/>
+        <path d="M22 200h130M22 218h150M22 238h166M22 258h192" fill="none" stroke="#f0a050" stroke-opacity=".22" stroke-width="1"/>
+        <path d="M740 282C770 250 790 214 812 182C824 164 838 150 852 146C866 150 874 168 884 190C900 222 930 246 990 270L1000 282z"/>
+        <path d="M752 282c10-14 22-26 40-34h30c10 8 16 18 18 34z"/>
+        <path d="M700 282C716 262 730 246 748 238C760 242 770 250 778 262z"/>
+        <path d="M758 252h10v-6l5-5 5 5v6h8v-6l5-5 5 5v6h10v-5l5-5 5 5v5h9v-4l4-4 4 4v4h6v30h-81z"/>
+        <path d="M748 266C790 262 830 262 868 268M744 274C790 270 836 270 884 276M760 258C792 256 820 256 846 260" fill="none" stroke="#f0a050" stroke-opacity=".35" stroke-width="1"/>
+        <path d="${tiers.join("")}"/>
+        <path d="M639 167l1-16 1 16zM640 168v-3"/>
+        <path d="M1012 282v-52h56v52z"/>
+        <path d="${onion(1040, 222, 30, 42)}M1036 180l4-10 4 10z"/>
+        <path d="M1015 230v-16h14v16zM1051 230v-16h14v16z"/>
+        <path d="${onion(1022, 214, 20, 28)}${onion(1058, 214, 20, 28)}"/>
+        <path d="M1112 284V176h26v108z"/>
+        <path d="M1108 178l17-40 17 40zM1124 140l1-14 1 14z"/>
+        <circle cx="1125" cy="194" r="7" fill="#c98a4a" opacity=".55" stroke="none"/>
+      </g>
+
+      <g class="front" fill="url(#front)" filter="url(#brush)" stroke="#f6a85a" stroke-opacity=".32" stroke-width=".9">
+        <path d="M0 300V288C140 276 240 290 380 286S640 278 760 284 1040 276 1200 288V300z"/>
+        <path d="M140 300C168 282 196 266 226 258L240 254H442L458 258C478 266 496 280 520 300z"/>
+        <path d="M252 254V246h178v8z"/>
+        <path fill-rule="evenodd" d="${cols}"/>
+        <path d="M250 216V206h182v10z"/>
+        <path d="M250 206 341 186 432 206z"/>
+        <path d="M462 294C464 282 472 276 486 275H526L528 260C528 250 535 245 543 245C551 245 556 250 557 258L560 266 556 271 557 281H584V294z"/>
+        <path d="M531 260 527 276H536z"/>
+        <path d="M684 292V256h5v36zM711 292V256h5v36zM680 262h40v4h-40z"/>
+        <path d="M670 250Q700 255 730 250L728 245Q700 249 672 245z"/>
+        <path d="M864 292l3-26-8-10h3l7 8 4-6h3l-5 8-1 26z"/>
+        <path d="M838 256C844 247 858 244 869 245C883 243 899 246 905 255C893 259 853 260 838 256z"/>
+        <path d="M898 292V256h52v36zM901 256V238c0-5 3-8 6-8s6 3 6 8v18zM918 256V228c0-5 3-8 6-8s6 3 6 8v28zM935 256V238c0-5 3-8 6-8s6 3 6 8v18z"/>
+        <path d="M899 244h16v1.8h-16zM899 252h16v1.8h-16zM916 236h16v1.8h-16zM916 246h16v1.8h-16zM933 244h16v1.8h-16zM933 252h16v1.8h-16z" stroke="none"/>
+        <path d="M955 300V262h52v38z"/>
+        <path d="M963 262h36l-4-8h-28z"/>
+        <path d="M972 254 976 214Q979 206 984 206Q989 206 990 214L992 254z"/>
+        <path d="M986 212 994 184 998 185 992 214z"/>
+        <path d="M993 184c0-6 2-10 3-13 2 3 4 7 3 13z" fill="#f6b25a" stroke="none" opacity=".85"/>
+        <path d="M976 206l-3-6 5 3 1-6 3 5 3-6 1 6 4-4-1 6z"/>
+        <path d="M60 300c4-30 8-50 12-60 4 10 8 30 12 60zM96 300c3-22 6-36 9-42 3 6 6 20 9 42z"/>
+        <path d="M1150 300c4-28 8-46 12-54 4 8 8 26 12 54z"/>
+      </g>
+    </svg>`;
+  }
+
   function heroSVG() {
     // Globe lines + a skyline of monuments (Parthenon, Kremlin-style towers, Thai prang) in silhouette.
     return `
@@ -80,22 +176,7 @@
         <path d="M10 100h180M20 60h160M20 140h160M45 28h110M45 172h110"/>
       </g>
     </svg>
-    <svg class="skyline" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <g fill="#060d20">
-        <path d="M0 170V120h40v-8h120v8h20v50z"/>
-        <path d="M50 112l60-22 60 22z"/>
-        ${Array.from({ length: 8 }, (_, i) => `<rect x="${58 + i * 14}" y="114" width="6" height="40"/>`).join("")}
-        <path d="M180 170v-40l14-10 14 10v40zM214 170V96l10-22 10 22v74zM240 170v-50h26v50z"/>
-        <path d="M222 74l2-16 2 16z"/>
-        <path d="M300 170v-30h500v30z"/>
-        <path d="M330 140l40-50 40 50zM420 140l30-30 30 30z"/>
-        <path d="M560 170v-60c0-30 40-30 40 0v60zM575 80h10v-20h-10z"/>
-        <path d="M640 170v-36h60v36zM650 134l20-30 20 30z"/>
-        <path d="M900 170v-40h20v-30h10v-26h8V44l6-24 6 24v30h8v26h10v30h20v40z"/>
-        <path d="M1010 170v-30h12v-20h6v-14l5-16 5 16v14h6v20h12v30zM1070 170v-24h10v-14l5-14 5 14v14h10v24z"/>
-        <path d="M1110 170v-34h90v34z"/>
-      </g>
-    </svg>
+    ${landscapeSVG()}
     <div class="stars"></div>`;
   }
 

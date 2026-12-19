@@ -47,12 +47,12 @@ main { min-height: 70vh; outline: none; }
 /* ---------- hero ---------- */
 .hero {
   position: relative; overflow: hidden;
-  min-height: clamp(380px, 62vh, 620px);
+  min-height: clamp(460px, 70vh, 700px);
   display: grid; place-items: center; text-align: center;
-  padding: 3rem 1rem 6rem;
+  padding: 3rem 1rem clamp(7rem, 16vw, 11rem);
   background:
-    radial-gradient(600px 300px at 50% 105%, rgba(240, 150, 60, .35), transparent 70%),
-    linear-gradient(180deg, #08142e 0%, #13285a 55%, #3b3150 85%, #6b4a3a 100%);
+    radial-gradient(900px 420px at 53% 100%, rgba(246, 168, 90, .45), transparent 70%),
+    linear-gradient(180deg, #08142e 0%, #142a5c 38%, #3e2f62 62%, #8a4a5a 80%, #d4784a 93%, #e9a35c 100%);
   border-bottom: 1px solid var(--line);
 }
 .hero .stars { position: absolute; inset: 0; background-image:
@@ -60,8 +60,8 @@ main { min-height: 70vh; outline: none; }
   radial-gradient(1.5px 1.5px at 47% 12%, #fff9, transparent), radial-gradient(1px 1px at 63% 26%, #fff6, transparent),
   radial-gradient(1.5px 1.5px at 81% 15%, #fff8, transparent), radial-gradient(1px 1px at 90% 40%, #fff6, transparent),
   radial-gradient(1px 1px at 6% 45%, #fff6, transparent), radial-gradient(1px 1px at 38% 8%, #fff7, transparent); }
-.hero .globe { position: absolute; width: min(560px, 90vw); aspect-ratio: 1; top: 50%; left: 50%; transform: translate(-50%, -58%); opacity: .55; }
-.hero .skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(90px, 18vw, 170px); }
+.hero .globe { position: absolute; width: min(560px, 90vw); aspect-ratio: 1; top: 50%; left: 50%; transform: translate(-50%, -62%); opacity: .4; }
+.hero .skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(150px, 27vw, 300px); }
 .hero-inner { position: relative; z-index: 2; }
 .hero h1 { margin: 0; font-family: var(--serif); font-weight: 900; line-height: .95; letter-spacing: .04em;
   background: linear-gradient(180deg, #fff1b8 0%, var(--gold) 45%, var(--gold-dark) 100%);
