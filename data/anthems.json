@@ -844,6 +844,34 @@
       "reel": "https://www.facebook.com/reel/1724767159230254",
       "history": "Francisco Acuña de Figueroa wrote the words in 1833, a few years after Uruguay became independent, and revised them in 1845. The music by Francisco José Debali was adopted in 1848. Its chorus, \"Orientales, la Patria o la tumba\" (Easterners, the homeland or the grave), recalls the country's old name, the Banda Oriental. With its long instrumental introduction, the full version lasts more than four minutes.",
       "lyrics": []
+    },
+    {
+      "slug": "liberia",
+      "episode": "030",
+      "country": "Liberia",
+      "nativeName": "Republic of Liberia",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "All Hail, Liberia, Hail!",
+      "titleOriginal": "All Hail, Liberia, Hail!",
+      "dates": "Lyrics 1847; music conventionally 1860; 1911–1912 legislative attestation",
+      "languages": "English",
+      "composer": "Olmstead Luca",
+      "lyricist": "Daniel Bashiel Warner",
+      "flag": "cdn:lr",
+      "map": [
+        "430"
+      ],
+      "continents": [
+        "Africa"
+      ],
+      "colors": [
+        "#002868",
+        "#6a0a1e"
+      ],
+      "reel": "https://www.facebook.com/reel/2285528395356279",
+      "history": "Liberia declared its independence in 1847, becoming Africa's first republic, founded largely by formerly enslaved people from the United States. Daniel Bashiel Warner wrote the words; he later served as the country's third president. The music, by Olmstead Luca, is usually dated to around 1860.",
+      "lyrics": []
     }
   ]
 }

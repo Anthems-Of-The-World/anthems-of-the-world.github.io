@@ -50,6 +50,7 @@ META = {
     "024": dict(slug="australia", flag="cdn:au", map=["036"], continents=["Oceania"], colors=["#012169", "#0a1238"]),
     "026": dict(slug="tunisia", flag="cdn:tn", map=["788"], continents=["Africa"], colors=["#c8102e", "#4a0610"]),
     "025": dict(slug="ukraine", flag="cdn:ua", map=["804"], continents=["Europe"], colors=["#0057b7", "#6b5600"]),
+    "030": dict(slug="liberia", flag="cdn:lr", override=dict(languages="English"), map=["430"], continents=["Africa"], colors=["#002868", "#6a0a1e"]),
     "029": dict(slug="uruguay", flag="cdn:uy", override=dict(composer="Francisco José Debali (with Fernando Quijano)"), map=["858"], continents=["South America"], colors=["#0038a8", "#0a1a40"]),
     "028": dict(slug="silent-night", flag="img:silent-night-truce-1914.webp", map=["040"], continents=["Europe"], category="cultural", theme="13",
                 cardTitle="Stille Nacht", imageAlt="Christmas Truce 1914 (Frederic Villiers, Illustrated London News, 1915)",
