@@ -1,7 +1,7 @@
 # Anthems of the World — website
 
 Static site (HTML/CSS/JS, no build step) for the Facebook page **Anthems of the World**,
-published on GitHub Pages: https://anthems-of-the-world.github.io/ (repo `Anthems-Of-The-World/anthems-of-the-world.github.io`).
+published on GitHub Pages at https://anthemsoftheworld.com/ (domain bought 19/12/2026 at Cloudflare Registrar, expires 19/12/2028; DNS at Cloudflare, records "DNS only"; the old address https://anthems-of-the-world.github.io/ redirects there) (repo `Anthems-Of-The-World/anthems-of-the-world.github.io`).
 Language of the site: English. To update: edit, commit, push — the site refreshes in 1–2 minutes.
 
 ## Structure
