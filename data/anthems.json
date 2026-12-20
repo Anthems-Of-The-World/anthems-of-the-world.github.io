@@ -872,6 +872,34 @@
       "reel": "https://www.facebook.com/reel/2285528395356279",
       "history": "Liberia declared its independence in 1847, becoming Africa's first republic, founded largely by formerly enslaved people from the United States. Daniel Bashiel Warner wrote the words; he later served as the country's third president. The music, by Olmstead Luca, is usually dated to around 1860.",
       "lyrics": []
+    },
+    {
+      "slug": "finland",
+      "episode": "031",
+      "country": "Finland",
+      "nativeName": "Suomi / Finland",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "Our Land",
+      "titleOriginal": "Maamme / Vårt land",
+      "dates": "1846 Swedish lyrics; first performed 13 May 1848; de facto anthem, no formal adoption law",
+      "languages": "Finnish (Swedish original)",
+      "composer": "Fredrik Pacius",
+      "lyricist": "Johan Ludvig Runeberg; Finnish text traditionally credited to Paavo Cajander",
+      "flag": "cdn:fi",
+      "map": [
+        "246"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#003580",
+        "#0b1f4d"
+      ],
+      "reel": "https://www.facebook.com/reel/1594006032503294",
+      "history": "Johan Ludvig Runeberg wrote the poem in Swedish as the opening of The Tales of Ensign Stål. German-born Fredrik Pacius set it to music, and it was first sung by students in Helsinki on 13 May 1848. Finland has never adopted it by law, yet it has served as the national anthem since independence. Estonia's anthem uses the same melody.",
+      "lyrics": []
     }
   ]
 }
