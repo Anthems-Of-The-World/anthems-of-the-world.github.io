@@ -59,7 +59,7 @@
       <div class="country">${esc(titleOf(a))}</div>
       ${flagTag(a)}
       ${orig}
-      <div class="t-en">${esc(a.titleEn)}</div>
+      <div class="t-en">${esc(a.cardSub || a.titleEn)}</div>
       <div class="foot">${esc(foot)}</div>
     </a>`;
   }
