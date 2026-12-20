@@ -42,7 +42,7 @@ META = {
     "018": dict(slug="china", flag="cdn:cn", map=["156"], continents=["Asia"], colors=["#de2910", "#5c0f06"]),
     "019": dict(slug="kazakhstan", flag="cdn:kz", map=["398"], continents=["Asia"], colors=["#00a3c4", "#0b3a4a"]),
     "020": dict(slug="bangladesh", flag="cdn:bd", map=["050"], continents=["Asia"], colors=["#006a4e", "#5a0d16"]),
-    "021": dict(slug="zadok-the-priest", flag="local:crown", map=["826"], continents=["Europe"],
+    "021": dict(slug="zadok-the-priest", flag="img:zadok-the-priest-cover.webp", imageAlt="Episode 021 cover: Zadok the Priest, from royal coronations to football glory", map=["826"], continents=["Europe"],
                 category="royal", colors=["#5a1a6e", "#1c0b26"]),
     "022": dict(slug="sweden", flag="cdn:se", map=["752"], continents=["Europe"], colors=["#006aa7", "#04304c"]),
     "023": dict(slug="german-empire", flag="local:german-empire", map=["276"], continents=["Europe"], theme="03",
