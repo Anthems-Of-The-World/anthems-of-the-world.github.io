@@ -50,6 +50,7 @@ META = {
     "024": dict(slug="australia", flag="cdn:au", map=["036"], continents=["Oceania"], colors=["#012169", "#0a1238"]),
     "026": dict(slug="tunisia", flag="cdn:tn", map=["788"], continents=["Africa"], colors=["#c8102e", "#4a0610"]),
     "025": dict(slug="ukraine", flag="cdn:ua", map=["804"], continents=["Europe"], colors=["#0057b7", "#6b5600"]),
+    "033": dict(slug="ethiopia", flag="cdn:et", map=["231"], continents=["Africa"], colors=["#078930", "#0b3d1c"], override=dict(languages="Amharic", dates="Adopted 1992; Constitution Art. 4 (1995); Proclamation 673/2010, 22 May 2010")),
     "032": dict(slug="paraguay", flag="cdn:py", map=["600"], continents=["South America"], colors=["#d52b1e", "#0038a8"], override=dict(languages="Spanish")),
     "031": dict(slug="finland", flag="cdn:fi", map=["246"], continents=["Europe"], colors=["#003580", "#0b1f4d"], override=dict(languages="Finnish (Swedish original)")),
     "030": dict(slug="liberia", flag="cdn:lr", override=dict(languages="English"), map=["430"], continents=["Africa"], colors=["#002868", "#6a0a1e"]),

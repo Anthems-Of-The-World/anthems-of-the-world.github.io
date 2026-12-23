@@ -930,6 +930,34 @@
       "reel": "https://www.facebook.com/reel/1870126750868900",
       "history": "The words were written in 1846 by Francisco Acuña de Figueroa, the Uruguayan poet who also wrote Uruguay's anthem. Who composed the original music is still disputed. The version sung today is a reconstruction by Remberto Giménez, made official by decree in 1934.",
       "lyrics": []
+    },
+    {
+      "slug": "ethiopia",
+      "episode": "033",
+      "country": "Ethiopia",
+      "nativeName": "ኢትዮጵያ / Ityopp'ya",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "March Forward, Dear Mother Ethiopia",
+      "titleOriginal": "ወደፊት ገስግሺ ውድ እናት ኢትዮጵያ (Wodefit Gesgeshi, Widd Innat Ityopp'ya)",
+      "dates": "Adopted 1992; Constitution Art. 4 (1995); Proclamation 673/2010, 22 May 2010",
+      "languages": "Amharic",
+      "composer": "Solomon Lulu Mitiku",
+      "lyricist": "Dereje Melaku Mengesha",
+      "flag": "cdn:et",
+      "map": [
+        "231"
+      ],
+      "continents": [
+        "Africa"
+      ],
+      "colors": [
+        "#078930",
+        "#0b3d1c"
+      ],
+      "reel": "https://www.facebook.com/reel/1239091482138915",
+      "history": "Ethiopia adopted this anthem in 1992, after the fall of the Derg military government the year before. The words are by Dereje Melaku Mengesha and the music by Solomon Lulu Mitiku. It is sung in Amharic and is recognised in the 1995 constitution.",
+      "lyrics": []
     }
   ]
 }
