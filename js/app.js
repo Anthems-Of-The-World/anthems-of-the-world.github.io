@@ -394,7 +394,11 @@
     if (d) openDYK(d);
   }
 
+  let dykCleanup = null;
+  function closeDYK() { if (dykCleanup) { dykCleanup(); dykCleanup = null; } }
+
   function openDYK(d) {
+    closeDYK();
     const a = d.anthem && ANTHEMS.find((x) => x.slug === d.anthem);
     const box = document.createElement("div");
     box.className = "dyk-view";
@@ -416,10 +420,11 @@
           </div>
         </div>
       </div>`;
-    const close = () => { box.remove(); document.removeEventListener("keydown", onKey); if (location.hash !== "#/did-you-know") history.replaceState(null, "", "#/did-you-know"); };
+    const close = () => { closeDYK(); if (location.hash.startsWith("#/did-you-know/")) history.replaceState(null, "", "#/did-you-know"); };
     const onKey = (e) => { if (e.key === "Escape") close(); };
     box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".dyk-close")) close(); });
     document.addEventListener("keydown", onKey);
+    dykCleanup = () => { box.remove(); document.removeEventListener("keydown", onKey); };
     document.body.appendChild(box);
     box.querySelector(".dyk-close").focus();
   }
@@ -521,6 +526,7 @@
 
   // ---------- router ----------
   function route() {
+    closeDYK(); // the viewer sits outside #app, so every page change must remove it
     const raw = location.hash.replace(/^#/, "") || "/";
     const [p, query] = raw.split("?");
     const parts = p.split("/").filter(Boolean);
@@ -530,8 +536,6 @@
     else if (parts[0] === "map") renderMap();
     else if (parts[0] === "journey") renderJourney();
     else if (parts[0] === "did-you-know") {
-      const open = document.querySelector(".dyk-view");
-      if (open) open.remove();
       if (parts[1] && document.querySelector(".dyk-grid")) { const d = DYK.find((x) => x.id === decodeURIComponent(parts[1])); if (d) { openDYK(d); return; } }
       renderDYK(parts[1] && decodeURIComponent(parts[1]));
     }
