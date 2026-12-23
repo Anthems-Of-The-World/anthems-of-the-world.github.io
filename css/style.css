@@ -207,3 +207,32 @@ a.badge:hover { background: rgba(212,175,55,.15); }
 /* Special episodes: artwork instead of a flag */
 .card .flag.art { height: 150px; width: auto; max-width: 86%; object-fit: cover; border: 1px solid rgba(212,175,55,.55); }
 .reel-placeholder .flag.art { height: 220px; width: auto; }
+
+/* Did You Know? */
+.dyk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; margin: 1.5rem 0 2.5rem; }
+.dyk-tile { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,.45); box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform .2s, border-color .2s; }
+.dyk-tile:hover, .dyk-tile:focus-visible { transform: translateY(-3px); border-color: var(--gold); }
+.dyk-tile img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.dyk-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .8rem .6rem; background: linear-gradient(transparent, rgba(4,10,24,.92)); color: #f2f0e9; font-family: var(--serif); letter-spacing: .05em; }
+.dyk-cap small { color: #c9a96e; margin-left: .3rem; }
+.dyk-view { position: fixed; inset: 0; z-index: 100; background: rgba(2,6,16,.86); display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
+.dyk-panel { position: relative; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 360px); gap: 1.6rem; align-items: start; max-width: 860px; width: 100%; background: #071829; border: 1px solid rgba(201,169,110,.6); border-radius: 14px; padding: 1.4rem; margin: auto; }
+.dyk-panel img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.dyk-text .kicker { color: #c9a96e; letter-spacing: .14em; font-size: .8rem; font-family: var(--serif); }
+.dyk-text h2 { color: #f2f0e9; margin: .3rem 0 .9rem; }
+.dyk-text h2 small { color: #c9a96e; font-size: .7em; margin-left: .3rem; }
+.dyk-text p { color: #f2f0e9; }
+.dyk-text .src { font-size: .9rem; opacity: .85; }
+.dyk-text .links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.dyk-close { position: absolute; top: .4rem; right: .6rem; background: none; border: 0; color: #f2f0e9; font-size: 2rem; line-height: 1; cursor: pointer; }
+@media (max-width: 760px) { .dyk-panel { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .topbar nav a { font-size: .66rem; letter-spacing: .02em; } }
+.dyk-tile img { aspect-ratio: auto; height: auto; }
+.dyk-grid { align-items: start; }
+.dyk-link { text-decoration: none; display: inline-block; margin: .4rem 0 .8rem; padding: .55rem .9rem; border: 1px solid rgba(201,169,110,.6); border-radius: 10px; background: #071829; color: #f2f0e9; }
+.dyk-link span { color: #c9a96e; font-family: var(--serif); letter-spacing: .1em; margin-right: .3rem; }
+.dyk-link:hover, .dyk-link:focus-visible { border-color: var(--gold); }
+.dyk-link:hover { color: #fff; }
+.dyk-panel img { max-height: calc(100vh - 5rem); width: auto; max-width: 100%; margin: 0 auto; }
+.dyk-panel { grid-template-columns: auto minmax(0, 360px); max-width: 920px; width: auto; }
+@media (max-width: 760px) { .dyk-panel { grid-template-columns: 1fr; } .dyk-panel img { max-height: none; width: 100%; } }
