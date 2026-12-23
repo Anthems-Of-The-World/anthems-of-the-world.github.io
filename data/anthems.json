@@ -902,6 +902,34 @@
       "reel": "https://www.facebook.com/reel/1594006032503294",
       "history": "Johan Ludvig Runeberg wrote the poem in Swedish as the opening of The Tales of Ensign Stål. German-born Fredrik Pacius set it to music, and it was first sung by students in Helsinki on 13 May 1848. Finland has never adopted it by law, yet it has served as the national anthem since independence. Estonia's anthem uses the same melody.",
       "lyrics": []
+    },
+    {
+      "slug": "paraguay",
+      "episode": "032",
+      "country": "Paraguay",
+      "nativeName": "Paraguay / Paraguái",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "Paraguayans, Republic or Death",
+      "titleOriginal": "Paraguayos, República o Muerte",
+      "dates": "Lyrics 1846; published 1853; reconstruction 1933; Decree 52,187, 12 May 1934",
+      "languages": "Spanish",
+      "composer": "Original authorship disputed (Francisco José Debali / Francisco Sauvageot de Dupuis); official reconstruction Remberto Giménez",
+      "lyricist": "Francisco Acuña de Figueroa",
+      "flag": "cdn:py",
+      "map": [
+        "600"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "colors": [
+        "#d52b1e",
+        "#0038a8"
+      ],
+      "reel": "https://www.facebook.com/reel/1870126750868900",
+      "history": "The words were written in 1846 by Francisco Acuña de Figueroa, the Uruguayan poet who also wrote Uruguay's anthem. Who composed the original music is still disputed. The version sung today is a reconstruction by Remberto Giménez, made official by decree in 1934.",
+      "lyrics": []
     }
   ]
 }
