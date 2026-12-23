@@ -12,7 +12,23 @@
       "source": "https://www.presidency.gr/en/presidency/the-national-anthem/",
       "sourceName": "Presidency of the Hellenic Republic",
       "fb": "https://www.facebook.com/reel/1459886292255384",
-      "title": "158 stanzas in the original poem"
+      "title": "158 stanzas in the original poem",
+      "no": 1
+    },
+    {
+      "id": "soviet-union-21-years",
+      "no": 2,
+      "date": "2026-12-23",
+      "country": "Soviet Union",
+      "countryLocal": "СССР",
+      "anthem": "soviet-union-1944",
+      "image": "soviet-union-21-years-4x5.jpg",
+      "alt": "Did You Know? Soviet Union | СССР: 21 years passed without the Soviet national anthem being sung with its official lyrics (1956–1977). The lyrics were revised in 1977, removing the reference to Stalin.",
+      "title": "21 years without words",
+      "text": "21 years passed without the Soviet national anthem being sung with its official lyrics (1956–1977).\n\nThe lyrics were revised in 1977, removing the reference to Stalin.",
+      "source": "https://soviethistory.msu.edu/1943/new-national-anthem/",
+      "sourceName": "Seventeen Moments in Soviet History (Michigan State University)",
+      "fb": "https://www.facebook.com/reel/1145114348002031"
     }
   ]
 }

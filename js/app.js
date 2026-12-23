@@ -380,7 +380,7 @@
   function renderDYK(id) {
     setActiveNav("dyk");
     document.title = "Did You Know? · Anthems of the World";
-    const items = DYK.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    const items = DYK.slice().sort((a, b) => (b.no || 0) - (a.no || 0));
     app.innerHTML = `
       <section class="wrap dyk">
         <h1 class="section-title">Did You Know?</h1>
