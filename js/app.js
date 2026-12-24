@@ -205,11 +205,10 @@
       </section>
       <section class="wrap welcome">
         <h2 class="section-title">Welcome</h2>
-        ${(SITE.bio || []).map((p) => `<p class="about">${esc(p)}</p>`).join("")}
-        ${POSTS.intro ? `<blockquote class="post">
-          ${POSTS.intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
-          <footer>Anthems of the World · ${fmtDate(POSTS.intro.date)} · <a href="${esc(POSTS.intro.url)}" target="_blank" rel="noopener">View on Facebook ↗</a></footer>
-        </blockquote>` : ""}
+        <blockquote class="post">
+          ${(SITE.bio || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+          <footer>Anthems of the World · <a href="${esc(SITE.facebookUrl)}" target="_blank" rel="noopener">View on Facebook ↗</a></footer>
+        </blockquote>
       </section>
       <section class="wrap">
         <div class="stats">
