@@ -203,15 +203,15 @@
           <div class="btns">${socialButtons()}<a class="btn btn-ghost" href="#/anthems">Explore the anthems</a></div>
         </div>
       </section>
-      ${POSTS.intro ? `<section class="wrap welcome">
+      <section class="wrap welcome">
         <h2 class="section-title">Welcome</h2>
-        <blockquote class="post">
+        ${(SITE.bio || []).map((p) => `<p class="about">${esc(p)}</p>`).join("")}
+        ${POSTS.intro ? `<blockquote class="post">
           ${POSTS.intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
           <footer>Anthems of the World · ${fmtDate(POSTS.intro.date)} · <a href="${esc(POSTS.intro.url)}" target="_blank" rel="noopener">View on Facebook ↗</a></footer>
-        </blockquote>
-      </section>` : ""}
+        </blockquote>` : ""}
+      </section>
       <section class="wrap">
-        <p class="about">${esc(SITE.about)}</p>
         <div class="stats">
           <div class="stat"><b>${ANTHEMS.length}</b><span>Anthems</span></div>
           <div class="stat"><b>${modern}</b><span>Modern nations</span></div>

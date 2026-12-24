@@ -1,7 +1,10 @@
 {
   "name": "Anthems of the World",
   "tagline": "Every nation has a voice. Every anthem tells a story.",
-  "about": "Explore the national, royal and imperial anthems of modern and historical nations. A journey through music, history, culture and identity across borders and centuries.",
+  "bio": [
+    "Every nation has a voice. Every anthem tells a story.",
+    "Explore the music, history, and identity behind the world's national anthems. A journey across borders and centuries."
+  ],
   "facebookUrl": "https://www.facebook.com/AnthemsOTWorld",
   "messengerUrl": "https://m.me/61596802041522"
 }

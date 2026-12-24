@@ -243,3 +243,4 @@ a.badge:hover { background: rgba(212,175,55,.15); }
 @media (max-width: 930px) { .brand span { display: none; } }
 @media (max-width: 600px) { .topbar nav { flex: 1; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .1rem .8rem; } .topbar nav a { justify-self: start; } }
 @media (max-width: 360px) { .topbar { gap: .6rem; padding-inline: .7rem; } .topbar nav { column-gap: .5rem; } .topbar nav a { font-size: .6rem; letter-spacing: 0; } }
+.welcome .about + .post { margin-top: 1.6rem; }
