@@ -15,7 +15,12 @@
   let SITE = {};
   let ANTHEMS = [];
   let POSTS = {};
-  let DYK = [];
+  // Facebook image series: same grid and viewer, separate data and address.
+  const SERIES = {
+    "did-you-know": { nav: "dyk", dir: "dyk", items: [], title: "Did You Know?", kicker: "DID YOU KNOW?", sub: "One country, one short fact about its anthem. From our Facebook series.", fbText: "Watch the reel on Facebook ↗", sort: (a, b) => (b.no || 0) - (a.no || 0) },
+    "national-days": { nav: "days", dir: "days", items: [], title: "National Days of the World", kicker: "NATIONAL DAYS OF THE WORLD", sub: "Celebrating national days and independence anniversaries. Many nations. One world.", fbText: "View on Facebook ↗", sort: (a, b) => (b.date || "").localeCompare(a.date || "") },
+  };
+  const seriesAnthem = (d) => ANTHEMS.find((x) => (d.anthem ? x.slug === d.anthem : x.country === d.country));
   let worldCache = null;
 
   // ---------- helpers ----------
@@ -337,7 +342,7 @@
             ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd dir="auto">${esc(v)}</dd>`).join("")}</dl>` : ""}
             <h2>The story</h2>
             ${a.history ? a.history.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("") : `<p class="soon">The history of this anthem is coming soon.</p>`}
-            ${DYK.filter((d) => d.anthem === a.slug).map((d) => `<a class="dyk-link" href="#/did-you-know/${esc(d.id)}"><span>DID YOU KNOW?</span> ${esc(d.title || "A short fact about this anthem")} →</a>`).join("")}
+            ${Object.entries(SERIES).map(([key, sr]) => sr.items.slice().sort(sr.sort).filter((d) => seriesAnthem(d) === a).map((d) => `<a class="dyk-link" href="#/${key}/${esc(d.id)}"><span>${esc(sr.kicker)}</span> ${esc(d.title || "A short fact about this anthem")} →</a>`).join("")).join("")}
             <h2>Lyrics &amp; translation</h2>
             ${lyricsHTML(a)}
             <div class="btns" style="justify-content:flex-start;margin-top:2rem">${socialButtons()}</div>
@@ -377,54 +382,56 @@
   }
 
   // ---------- did you know ----------
-  function renderDYK(id) {
-    setActiveNav("dyk");
-    document.title = "Did You Know? · Anthems of the World";
-    const items = DYK.slice().sort((a, b) => (b.no || 0) - (a.no || 0));
+  function renderSeries(key, id) {
+    const sr = SERIES[key];
+    setActiveNav(sr.nav);
+    document.title = `${sr.title} · Anthems of the World`;
+    const items = sr.items.slice().sort(sr.sort);
     app.innerHTML = `
       <section class="wrap dyk">
-        <h1 class="section-title">Did You Know?</h1>
-        <p class="section-sub">One country, one short fact about its anthem. From our Facebook series.</p>
-        ${items.length ? `<div class="dyk-grid">${items.map((d) => `
-          <a class="dyk-tile" href="#/did-you-know/${esc(d.id)}" aria-label="${esc(d.country)}: ${esc(d.title || "Did you know?")}">
-            <img src="assets/dyk/${esc(d.image)}" alt="${esc(d.alt || d.country)}" loading="lazy">
+        <h1 class="section-title">${esc(sr.title)}</h1>
+        <p class="section-sub">${esc(sr.sub)}</p>
+        ${items.length ? `<div class="dyk-grid" data-series="${key}">${items.map((d) => `
+          <a class="dyk-tile" href="#/${key}/${esc(d.id)}" aria-label="${esc(d.country)}: ${esc(d.title || sr.title)}">
+            <img src="assets/${sr.dir}/${esc(d.image)}" alt="${esc(d.alt || d.country)}" loading="lazy">
           </a>`).join("")}</div>` : `<p class="empty">The first posts are coming soon.</p>`}
       </section>`;
-    const d = id && DYK.find((x) => x.id === id);
-    if (d) openDYK(d);
+    const d = id && sr.items.find((x) => x.id === id);
+    if (d) openSeries(key, d);
   }
 
-  let dykCleanup = null;
-  function closeDYK() { if (dykCleanup) { dykCleanup(); dykCleanup = null; } }
+  let seriesCleanup = null;
+  function closeSeries() { if (seriesCleanup) { seriesCleanup(); seriesCleanup = null; } }
 
-  function openDYK(d) {
-    closeDYK();
-    const a = d.anthem && ANTHEMS.find((x) => x.slug === d.anthem);
+  function openSeries(key, d) {
+    closeSeries();
+    const sr = SERIES[key];
+    const a = seriesAnthem(d);
     const box = document.createElement("div");
     box.className = "dyk-view";
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
-    box.setAttribute("aria-label", `Did you know? ${d.country}`);
+    box.setAttribute("aria-label", `${sr.title} ${d.country}`);
     box.innerHTML = `
       <div class="dyk-panel">
         <button class="dyk-close" aria-label="Close">×</button>
-        <img src="assets/dyk/${esc(d.image)}" alt="${esc(d.alt || d.country)}">
+        <img src="assets/${sr.dir}/${esc(d.image)}" alt="${esc(d.alt || d.country)}">
         <div class="dyk-text">
-          <div class="kicker">DID YOU KNOW?</div>
+          <div class="kicker">${esc(sr.kicker)}</div>
           <h2>${esc(d.country)}${d.countryLocal ? ` <small>${esc(d.countryLocal)}</small>` : ""}</h2>
           ${(d.text || "").split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("")}
           ${d.source ? `<p class="src">Source: <a href="${esc(d.source)}" target="_blank" rel="noopener">${esc(d.sourceName || new URL(d.source).hostname)}</a></p>` : ""}
           <div class="links">
             ${a ? `<a class="btn btn-gold" href="#/anthem/${esc(a.slug)}">Listen to the anthem</a>` : ""}
-            ${d.fb ? `<a class="btn btn-ghost" href="${esc(d.fb)}" target="_blank" rel="noopener">Watch the reel on Facebook ↗</a>` : ""}
+            ${d.fb ? `<a class="btn btn-ghost" href="${esc(d.fb)}" target="_blank" rel="noopener">${esc(sr.fbText)}</a>` : ""}
           </div>
         </div>
       </div>`;
-    const close = () => { closeDYK(); if (location.hash.startsWith("#/did-you-know/")) history.replaceState(null, "", "#/did-you-know"); };
+    const close = () => { closeSeries(); if (location.hash.startsWith(`#/${key}/`)) history.replaceState(null, "", `#/${key}`); };
     const onKey = (e) => { if (e.key === "Escape") close(); };
     box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".dyk-close")) close(); });
     document.addEventListener("keydown", onKey);
-    dykCleanup = () => { box.remove(); document.removeEventListener("keydown", onKey); };
+    seriesCleanup = () => { box.remove(); document.removeEventListener("keydown", onKey); };
     document.body.appendChild(box);
     box.querySelector(".dyk-close").focus();
   }
@@ -526,7 +533,7 @@
 
   // ---------- router ----------
   function route() {
-    closeDYK(); // the viewer sits outside #app, so every page change must remove it
+    closeSeries(); // the viewer sits outside #app, so every page change must remove it
     const raw = location.hash.replace(/^#/, "") || "/";
     const [p, query] = raw.split("?");
     const parts = p.split("/").filter(Boolean);
@@ -535,9 +542,11 @@
     else if (parts[0] === "anthem" && parts[1]) renderAnthem(decodeURIComponent(parts[1]));
     else if (parts[0] === "map") renderMap();
     else if (parts[0] === "journey") renderJourney();
-    else if (parts[0] === "did-you-know") {
-      if (parts[1] && document.querySelector(".dyk-grid")) { const d = DYK.find((x) => x.id === decodeURIComponent(parts[1])); if (d) { openDYK(d); return; } }
-      renderDYK(parts[1] && decodeURIComponent(parts[1]));
+    else if (Object.hasOwn(SERIES, parts[0])) {
+      const id = parts[1] && decodeURIComponent(parts[1]);
+      const d = id && document.querySelector(`.dyk-grid[data-series="${parts[0]}"]`) && SERIES[parts[0]].items.find((x) => x.id === id);
+      if (d) { openSeries(parts[0], d); return; } // the grid is already behind the viewer
+      renderSeries(parts[0], id);
     }
     else renderHome();
     window.scrollTo(0, 0);
@@ -549,8 +558,10 @@
     fetch("data/anthems.json", { cache: "no-cache" }).then((r) => r.json()),
     fetch("data/posts.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({})),
     fetch("data/didyouknow.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({ posts: [] })),
-  ]).then(([site, data, posts, dyk]) => {
-    DYK = dyk.posts || [];
+    fetch("data/nationaldays.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({ posts: [] })),
+  ]).then(([site, data, posts, dyk, days]) => {
+    SERIES["did-you-know"].items = dyk.posts || [];
+    SERIES["national-days"].items = days.posts || [];
     SITE = site;
     POSTS = posts;
     ANTHEMS = data.anthems;
