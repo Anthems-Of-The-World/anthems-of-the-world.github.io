@@ -250,7 +250,7 @@
     q.value = state.q;
 
     function update(pushUrl) {
-      app.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
+      app.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat && !(state.theme && !state.cat))));
       const needle = normalize(state.q);
       const list = ANTHEMS.filter((a) =>
         (!state.cat || a.category === state.cat) &&
@@ -273,7 +273,7 @@
         history.replaceState(null, "", h);
       }
     }
-    app.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { state.cat = b.dataset.cat; update(true); }));
+    app.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { state.cat = b.dataset.cat; state.theme = ""; update(true); }));
     cont.addEventListener("change", () => { state.cont = cont.value; update(true); });
     q.addEventListener("input", () => { state.q = q.value.trim(); update(true); });
     update(false);
