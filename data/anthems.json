@@ -984,6 +984,34 @@
       "reel": "https://www.facebook.com/reel/2261411828135919",
       "history": "Adeste Fideles is a Latin Christmas hymn of the 18th century. It is traditionally attributed to John Francis Wade, a copyist of church music, though its authorship has long been debated. The University of Glasgow keeps one of the earliest known copies, in a volume by Wade dated 1750. Frederick Oakeley translated it into English in 1841, and it became known around the world as O Come, All Ye Faithful. The recording in our video is an orchestral arrangement by Scott Buckley (2018, CC BY 4.0, www.scottbuckley.com.au).",
       "lyrics": []
+    },
+    {
+      "slug": "portugal",
+      "episode": "035",
+      "country": "Portugal",
+      "nativeName": "República Portuguesa",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "The Portuguese Anthem",
+      "titleOriginal": "A Portuguesa",
+      "dates": "Written 1890; adopted 19 June 1911; official version approved 4 September 1957",
+      "languages": "Portuguese",
+      "composer": "Alfredo Keil",
+      "lyricist": "Henrique Lopes de Mendonça",
+      "flag": "cdn:pt",
+      "map": [
+        "620"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "colors": [
+        "#046a38",
+        "#7a0f16"
+      ],
+      "reel": "https://www.facebook.com/reel/1162967229796398",
+      "history": "Alfredo Keil wrote the music and Henrique Lopes de Mendonça the words in 1890, in reaction to the British Ultimatum to Portugal. The song became the march of the failed republican revolt of 31 January 1891, and the monarchy banned it. The revolution of 5 October 1910 brought it back, and it was made the national anthem on 19 June 1911.",
+      "lyrics": []
     }
   ]
 }

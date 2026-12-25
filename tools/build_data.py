@@ -50,6 +50,8 @@ META = {
     "024": dict(slug="australia", flag="cdn:au", map=["036"], continents=["Oceania"], colors=["#012169", "#0a1238"]),
     "026": dict(slug="tunisia", flag="cdn:tn", map=["788"], continents=["Africa"], colors=["#c8102e", "#4a0610"]),
     "025": dict(slug="ukraine", flag="cdn:ua", map=["804"], continents=["Europe"], colors=["#0057b7", "#6b5600"]),
+    "035": dict(slug="portugal", flag="cdn:pt", map=["620"], continents=["Europe"], colors=["#046a38", "#7a0f16"],
+                override=dict(languages="Portuguese", dates="Written 1890; adopted 19 June 1911; official version approved 4 September 1957")),
     "034": dict(slug="adeste-fideles", flag="img:adeste-fideles-nativity.webp", map=[], continents=[], category="cultural", theme="13",
                 cardTitle="Adeste Fideles", imageAlt="Christmas Nativity (AI-generated illustration)", colors=["#3a2a14", "#0c0d0f"],
                 override=dict(languages="Latin original; instrumental performance", dates="18th century; early manuscript 1750; English translation 1841, familiar form 1852",
