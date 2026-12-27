@@ -1012,6 +1012,35 @@
       "reel": "https://www.facebook.com/reel/1162967229796398",
       "history": "Alfredo Keil wrote the music and Henrique Lopes de Mendonça the words in 1890, in reaction to the British Ultimatum to Portugal. The song became the march of the failed republican revolt of 31 January 1891, and the monarchy banned it. The revolution of 5 October 1910 brought it back, and it was made the national anthem on 19 June 1911.",
       "lyrics": []
+    },
+    {
+      "slug": "naoero",
+      "episode": "036",
+      "country": "Naoero (formerly Nauru)",
+      "nativeName": "Republic of Naoero",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "Naoero, Our Homeland",
+      "titleOriginal": "Naoero Bwiema",
+      "dates": "Adopted 1968; words revised by law 12 May 2026",
+      "languages": "Nauruan (Naoero)",
+      "composer": "Laurence Henry Hicks",
+      "lyricist": "Margaret Hendrie (original words); revised by law 2026",
+      "flag": "cdn:nr",
+      "map": [
+        "520"
+      ],
+      "continents": [
+        "Oceania"
+      ],
+      "colors": [
+        "#002b7f",
+        "#0b1f4d"
+      ],
+      "cardTitle": "Naoero",
+      "reel": "https://www.facebook.com/reel/2443027639830888",
+      "history": "Laurence Henry Hicks, a military bandmaster, composed the music, and the original words are by Margaret Hendrie. The anthem dates from independence, on 31 January 1968. In 2026 the country officially changed its name from Nauru to Naoero, its name in the national language, and the words of the anthem were revised in the same year.",
+      "lyrics": []
     }
   ]
 }

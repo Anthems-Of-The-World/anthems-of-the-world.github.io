@@ -422,7 +422,7 @@
           ${d.source ? `<p class="src">Source: <a href="${esc(d.source)}" target="_blank" rel="noopener">${esc(d.sourceName || new URL(d.source).hostname)}</a></p>` : ""}
           <div class="links">
             ${a ? `<a class="btn btn-gold" href="#/anthem/${esc(a.slug)}">Listen to the anthem</a>` : ""}
-            ${d.fb ? `<a class="btn btn-ghost" href="${esc(d.fb)}" target="_blank" rel="noopener">${esc(sr.fbText)}</a>` : ""}
+            ${d.fb ? `<a class="btn btn-ghost" href="${esc(d.fb)}" target="_blank" rel="noopener">${esc(d.fb.includes("/reel/") ? sr.fbText : "View on Facebook ↗")}</a>` : ""}
           </div>
         </div>
       </div>`;
