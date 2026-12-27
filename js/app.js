@@ -436,6 +436,19 @@
   }
 
   // ---------- map ----------
+  // States too small for the map file: shown as a dot once they have an anthem. id: [name, longitude, latitude]
+  const SMALL_STATES = {
+    "020": ["Andorra", 1.6, 42.55], "028": ["Antigua and Barbuda", -61.8, 17.1], "048": ["Bahrain", 50.55, 26.05],
+    "052": ["Barbados", -59.55, 13.2], "132": ["Cabo Verde", -23.6, 15.1], "174": ["Comoros", 43.35, -11.7],
+    "212": ["Dominica", -61.35, 15.4], "296": ["Kiribati", 173, 1.4], "308": ["Grenada", -61.7, 12.1],
+    "336": ["Vatican City", 12.45, 41.9], "438": ["Liechtenstein", 9.55, 47.15], "462": ["Maldives", 73.5, 4.2],
+    "470": ["Malta", 14.4, 35.9], "480": ["Mauritius", 57.55, -20.3], "492": ["Monaco", 7.4, 43.75],
+    "520": ["Naoero (formerly Nauru)", 166.93, -0.53], "583": ["Micronesia", 158.2, 6.9], "584": ["Marshall Islands", 171.2, 7.1],
+    "585": ["Palau", 134.6, 7.5], "659": ["Saint Kitts and Nevis", -62.75, 17.3], "662": ["Saint Lucia", -61, 13.9],
+    "670": ["Saint Vincent and the Grenadines", -61.2, 13.25], "674": ["San Marino", 12.45, 43.95], "678": ["São Tomé and Príncipe", 6.6, 0.2],
+    "690": ["Seychelles", 55.45, -4.65], "702": ["Singapore", 103.8, 1.35], "776": ["Tonga", -175.2, -21.2],
+    "798": ["Tuvalu", 179.2, -8.5], "882": ["Samoa", -172.1, -13.75],
+  };
   function renderMap() {
     setActiveNav("map");
     app.innerHTML = `
@@ -476,7 +489,13 @@
       pat.append("rect").attr("width", 3).attr("height", 6).attr("fill", "#b0702e");
       svg.append("path").attr("class", "grat").attr("d", path(d3.geoGraticule10()));
       svg.append("path").attr("class", "sphere").attr("d", path({ type: "Sphere" }));
+      const small = Object.entries(SMALL_STATES).filter(([id]) => territory[id] && !features.some((f) => f.id === id))
+        .map(([id, [name, lon, lat]]) => ({ id, properties: { name }, at: proj([lon, lat]) }));
+      const circles = () => svg.append("g").selectAll("circle").data(small).join("circle").attr("cx", (f) => f.at[0]).attr("cy", (f) => f.at[1]);
+      // The wide invisible touch area lies under the countries, so it never takes their clicks
+      const halos = circles();
       const lands = svg.append("g").selectAll("path").data(features).join("path").attr("d", path);
+      const dots = circles();
 
       function anthemsFor(f) {
         const list = territory[keyOf(f)] || [];
@@ -485,6 +504,12 @@
         return list;
       }
       function paint() {
+        halos.attr("class", (f) => (anthemsFor(f).length ? "halo" : "off"));
+        dots.attr("class", (f) => {
+          const list = anthemsFor(f);
+          if (!list.length) return "off";
+          return list.some((a) => a.category === "modern" || a.category === "cultural") ? "dot" : "dot hist";
+        });
         lands.attr("class", (f) => {
           const list = anthemsFor(f);
           if (!list.length) return "land";
@@ -500,7 +525,7 @@
         tip.style.left = Math.min(ev.clientX - r.left + 12, r.width - 220) + "px";
         tip.style.top = ev.clientY - r.top + 12 + "px";
       };
-      lands
+      d3.selectAll([...halos, ...lands, ...dots])
         .on("mousemove", (ev, f) => {
           const list = anthemsFor(f);
           const name = f.properties?.name || "";
