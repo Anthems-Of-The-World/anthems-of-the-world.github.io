@@ -59,6 +59,21 @@
       "source": "https://www.dsac.gov.za/the-national-anthem",
       "sourceName": "Department of Sport, Arts and Culture, South Africa",
       "fb": "https://www.facebook.com/photo.php?fbid=122120109183560068"
+    },
+    {
+      "id": "japan-1000-years",
+      "no": 5,
+      "date": "2026-12-28",
+      "country": "Japan",
+      "countryLocal": "日本",
+      "anthem": "japan",
+      "image": "japan-1000-years-4x5.jpg",
+      "alt": "Did You Know? Japan | 日本: 1,000+ years. The words of Japan's anthem, Kimigayo, are based on a poem included in a Japanese anthology from the early 10th century.",
+      "title": "Words more than 1,000 years old",
+      "text": "The words of Japan’s anthem, Kimigayo, are based on a poem included in a Japanese anthology from the early 10th century.",
+      "source": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc22/en/influence/ongaku/index01.html",
+      "sourceName": "Japan Arts Council (National Theatre)",
+      "fb": "https://www.facebook.com/reel/1169732259331813"
     }
   ]
 }

@@ -1041,6 +1041,34 @@
       "reel": "https://www.facebook.com/reel/2443027639830888",
       "history": "Laurence Henry Hicks, a military bandmaster, composed the music, and the original words are by Margaret Hendrie. The anthem dates from independence, on 31 January 1968. In 2026 the country officially changed its name from Nauru to Naoero, its name in the national language, and the words of the anthem were revised in the same year.",
       "lyrics": []
+    },
+    {
+      "slug": "argentina",
+      "episode": "037",
+      "country": "Argentina",
+      "nativeName": "República Argentina",
+      "category": "modern",
+      "theme": "01",
+      "titleEn": "Argentine National Anthem",
+      "titleOriginal": "Himno Nacional Argentino",
+      "dates": "Adopted 11 May 1813; Esnaola arrangement 1860; current sung text 1900; standardized 24 April 1944",
+      "languages": "Spanish",
+      "composer": "Blas Parera",
+      "lyricist": "Vicente López y Planes",
+      "flag": "cdn:ar",
+      "map": [
+        "032"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "colors": [
+        "#4f8fc4",
+        "#12305a"
+      ],
+      "reel": "https://www.facebook.com/reel/2170208336968403",
+      "history": "The Assembly approved this patriotic march on 11 May 1813, with words by Vicente López y Planes and music by Blas Parera, and 11 May is still Argentina’s National Anthem Day. In 1860 Juan Pedro Esnaola enriched its harmony and orchestration. The original poem is much longer: a decree of 30 March 1900 limited the sung version to the first and last quatrains and the chorus.",
+      "lyrics": []
     }
   ]
 }
