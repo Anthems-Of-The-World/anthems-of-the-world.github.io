@@ -285,6 +285,15 @@
 
   // ---------- anthem page ----------
   function reelEmbed(a) {
+    // "cover": Facebook does not let this reel play inside other sites, so show its cover, linked to Facebook.
+    // Remove the field from data/anthems.json to go back to the normal player.
+    if (a.reel && a.cover) {
+      return `<a class="reel-cover" href="${esc(a.reel)}" target="_blank" rel="noopener" aria-label="Play the ${esc(a.country)} reel on Facebook">
+          <img src="${esc(a.cover)}" width="810" height="1440" alt="Cover of the ${esc(a.country)} reel">
+          <span class="play">${ICONS.play}</span>
+        </a>
+        <a class="reel-link" href="${esc(a.reel)}" target="_blank" rel="noopener">Watch on Facebook ↗</a>`;
+    }
     if (a.reel) {
       const src = "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(a.reel) + "&show_text=false&width=380";
       return `<iframe class="reel-frame" src="${esc(src)}" title="Reel: ${esc(a.country)}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
