@@ -1069,34 +1069,6 @@
       "reel": "https://www.facebook.com/reel/2170208336968403",
       "history": "The Assembly approved this patriotic march on 11 May 1813, with words by Vicente López y Planes and music by Blas Parera, and 11 May is still Argentina’s National Anthem Day. In 1860 Juan Pedro Esnaola enriched its harmony and orchestration. The original poem is much longer: a decree of 30 March 1900 limited the sung version to the first and last quatrains and the chorus.",
       "lyrics": []
-    },
-    {
-      "slug": "mexico",
-      "episode": "038",
-      "country": "Mexico",
-      "nativeName": "Estados Unidos Mexicanos",
-      "category": "modern",
-      "theme": "01",
-      "titleEn": "Mexican National Anthem",
-      "titleOriginal": "Himno Nacional Mexicano",
-      "dates": "Competition 1853; first performed 15 September 1854; official version 1942–43",
-      "languages": "Spanish",
-      "composer": "Jaime Nunó",
-      "lyricist": "Francisco González Bocanegra",
-      "flag": "cdn:mx",
-      "map": [
-        "484"
-      ],
-      "continents": [
-        "North America"
-      ],
-      "colors": [
-        "#006847",
-        "#7a0f1c"
-      ],
-      "reel": "https://www.facebook.com/reel/1212219831331096",
-      "history": "In 1853 the government held a competition for a national anthem. The poet Francisco González Bocanegra won with his words, and the music chosen months later was by the Catalan composer Jaime Nunó. It was first performed on 15 September 1854 at the Santa Anna Theatre in Mexico City. During the conflicts of the 19th century it fell out of use, and its official version was only fixed by presidential decree in the early 1940s.",
-      "lyrics": []
     }
   ]
 }
