@@ -46,6 +46,7 @@
   const ICONS = {
     fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3C16.7 2.3 15.7 2.2 14.6 2.2 12.2 2.2 10.6 3.6 10.6 6.3v2.2H8v3.6h2.6V22H14v-9.9h2.7l.4-3.6z"/></svg>',
     msg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.5.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>',
+    yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.5 5h15A2.5 2.5 0 0 1 22 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 16.5v-9A2.5 2.5 0 0 1 4.5 5zM10 8.5v7l6-3.5z"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.7a9 9 0 0 1 0 12.6"/></svg>',
     stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>',
@@ -54,6 +55,7 @@
   function socialButtons(cls = "") {
     let html = "";
     if (SITE.facebookUrl) html += `<a class="btn btn-gold ${cls}" href="${esc(SITE.facebookUrl)}" target="_blank" rel="noopener">${ICONS.fb} Follow on Facebook</a>`;
+    if (SITE.youtubeUrl) html += `<a class="btn btn-gold ${cls}" href="${esc(SITE.youtubeUrl)}" target="_blank" rel="noopener">${ICONS.yt} YouTube channel</a>`;
     if (SITE.messengerUrl) html += `<a class="btn btn-ghost ${cls}" href="${esc(SITE.messengerUrl)}" target="_blank" rel="noopener">${ICONS.msg} Message us</a>`;
     return html;
   }
