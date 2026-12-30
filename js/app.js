@@ -47,6 +47,8 @@
     fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3C16.7 2.3 15.7 2.2 14.6 2.2 12.2 2.2 10.6 3.6 10.6 6.3v2.2H8v3.6h2.6V22H14v-9.9h2.7l.4-3.6z"/></svg>',
     msg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.5.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.7a9 9 0 0 1 0 12.6"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>',
   };
 
   function socialButtons(cls = "") {
@@ -200,6 +202,7 @@
           <h1><span class="big">ANTHEMS</span><span class="of">OF THE</span><span class="big">WORLD</span></h1>
           <p class="sections">Modern Nations • Historical Nations &amp; Empires</p>
           <p class="tag">${esc(SITE.tagline)}</p>
+          <button class="btn btn-gold motto-btn" type="button"></button>
           <div class="btns">${socialButtons()}<a class="btn btn-ghost" href="#/anthems">Explore the anthems</a></div>
         </div>
       </section>
@@ -226,6 +229,23 @@
         <div class="grid">${latest.map(card).join("")}</div>
         <div class="center"><a class="btn btn-ghost" href="#/anthems">See all ${ANTHEMS.length} anthems</a> <a class="btn btn-ghost" href="#/map">Open the world map</a></div>
       </section>`;
+    bindMotto(app.querySelector(".motto-btn"));
+  }
+
+  // Spoken motto: plays only when asked (browsers block sound on page load), stops on a second press or on leaving the page.
+  let mottoAudio = null;
+  function stopMotto() { if (mottoAudio) { mottoAudio.pause(); mottoAudio = null; } }
+  function bindMotto(btn) {
+    const show = (on) => { btn.innerHTML = `${on ? ICONS.stop : ICONS.sound} Our Motto`; btn.setAttribute("aria-label", on ? "Stop our motto" : "Listen to our motto"); };
+    show(false);
+    btn.addEventListener("click", () => {
+      if (mottoAudio) { stopMotto(); show(false); return; }
+      const audio = mottoAudio = new Audio("assets/audio/our-motto.mp3");
+      const done = () => { if (mottoAudio === audio) { mottoAudio = null; show(false); } };
+      audio.addEventListener("ended", done);
+      show(true);
+      audio.play().catch(done);
+    });
   }
 
   // ---------- catalogue ----------
@@ -566,6 +586,7 @@
 
   // ---------- router ----------
   function route() {
+    stopMotto();
     closeSeries(); // the viewer sits outside #app, so every page change must remove it
     const raw = location.hash.replace(/^#/, "") || "/";
     const [p, query] = raw.split("?");

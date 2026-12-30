@@ -71,13 +71,14 @@ main { min-height: 70vh; outline: none; }
 .hero h1 .of { display: inline-flex; align-items: center; gap: .6rem; font-size: clamp(1rem, 3vw, 1.7rem); }
 .hero h1 .of::before, .hero h1 .of::after { content: ""; width: clamp(2rem, 8vw, 5rem); height: 2px; background: var(--gold); }
 .hero .sections { margin: 1rem 0 .3rem; font-family: var(--serif); color: var(--gold-light); letter-spacing: .08em; font-size: clamp(.8rem, 2.2vw, 1.05rem); }
-.hero .tag { font-style: italic; color: #e9e2cf; margin: .2rem auto 1.4rem; max-width: 40rem; font-size: clamp(1rem, 2.4vw, 1.25rem); }
+.hero .tag { font-style: italic; color: #e9e2cf; margin: .2rem auto .9rem; max-width: 40rem; font-size: clamp(1rem, 2.4vw, 1.25rem); }
 
 .btns { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.3rem; border-radius: 999px; font-family: var(--serif); font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-decoration: none; border: 1px solid var(--gold); cursor: pointer; }
 .btn svg { width: 1.15em; height: 1.15em; }
 .btn-gold { background: linear-gradient(180deg, var(--gold-light), var(--gold)); color: #1b1404; }
 .btn-ghost { background: rgba(5, 12, 31, .55); color: var(--gold-light); }
+.motto-btn { padding: .45rem 1.1rem; margin: 0 0 1.3rem; font-size: .8rem; }
 .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
 /* ---------- sections ---------- */
