@@ -50,6 +50,9 @@ META = {
     "024": dict(slug="australia", flag="cdn:au", map=["036"], continents=["Oceania"], colors=["#012169", "#0a1238"]),
     "026": dict(slug="tunisia", flag="cdn:tn", map=["788"], continents=["Africa"], colors=["#c8102e", "#4a0610"]),
     "025": dict(slug="ukraine", flag="cdn:ua", map=["804"], continents=["Europe"], colors=["#0057b7", "#6b5600"]),
+    # The 1942/1943 date of the decree differs between Mexican government sources (INAH/AGN: 1942, SEGOB: 1943)
+    "038": dict(slug="mexico", flag="cdn:mx", map=["484"], continents=["North America"], colors=["#006847", "#7a0f1c"],
+                override=dict(languages="Spanish", dates="Competition 1853; first performed 15 September 1854; official version 1942–43")),
     "037": dict(slug="argentina", flag="cdn:ar", map=["032"], continents=["South America"], colors=["#4f8fc4", "#12305a"],
                 override=dict(languages="Spanish")),
     "036": dict(slug="naoero", flag="cdn:nr", map=["520"], continents=["Oceania"], colors=["#002b7f", "#0b1f4d"], cardTitle="Naoero",
